@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ReportCard from '@/components/ReportCard';
+import PendingRefresh from '@/components/PendingRefresh';
 import { THEATERS, isTheater } from '@/content/theaters';
 import { CATEGORIES, clip, formatDate, jsonLd, proxied, timeAgo, validCover } from '@/lib/format';
 import { dbReady } from '@/lib/db';
 import { getEngine } from '@/lib/news/engine';
 import { getReport, queueOverview, relatedReports } from '@/lib/reports';
+import { englishView } from '@/lib/translate';
 import { isReportSlug } from '@/lib/slug';
 import { SITE_URL } from '@/lib/site';
 
@@ -69,6 +71,7 @@ export default async function ReportPage({ params }) {
     if (!doc) notFound();
     const overview = readyOverview(doc);
     if (!overview) queueOverview(slug);
+    const view = await englishView(doc);
     const theater = doc.theater && isTheater(doc.theater) ? THEATERS[doc.theater] : null;
     const cat = CATEGORIES[doc.category] || CATEGORIES.intel;
     const [cover, related] = await Promise.all([coverFor(doc), relatedReports(doc, 3)]);
@@ -103,7 +106,7 @@ export default async function ReportPage({ params }) {
                             <span className="card-tag static"><i className={'ph ' + cat.icon} /> {cat.label}</span>
                             {theater ? <Link className="chip-link" href={'/live/' + doc.theater}>{theater.title}</Link> : null}
                         </div>
-                        <h1 className="report-title">{overview ? overview.title : clip(doc.title, 140)}</h1>
+                        <h1 className="report-title">{overview ? overview.title : clip(view.title, 140)}</h1>
                         <p className="report-meta">
                             <span>{doc.source}{doc.sourceRegion ? ' \u00b7 ' + doc.sourceRegion : ''}</span>
                             <span>{formatDate(doc.publishedAt)}</span>
@@ -136,12 +139,13 @@ export default async function ReportPage({ params }) {
                             <div>
                                 <b>The VERO overview is being prepared.</b>
                                 <p>Reload this page in a minute. The original report is available at the source below.</p>
+                                <PendingRefresh />
                             </div>
                         </div>
                     )}
                     <section className="report-source">
                         <span className="report-source-label">Original report</span>
-                        <p className="report-source-title" dir="auto">{doc.title}</p>
+                        <p className="report-source-title">{view.title}</p>
                         <p className="report-source-by">{doc.source}</p>
                         <a href={doc.url} className="btn-primary" target="_blank" rel="noopener noreferrer"><i className="ph ph-arrow-up-right" /> <span>Go to source</span></a>
                     </section>

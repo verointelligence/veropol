@@ -22,6 +22,7 @@ const schema = new mongoose.Schema({
         generatedAt: Date
     },
     overviewFailures: { type: Number, default: 0 },
+    lastFailure: { type: String, default: '', maxlength: 60 },
     lastTriedAt: Date,
     firstSeenAt: { type: Date, default: Date.now },
     lastSeenAt: { type: Date, default: Date.now }
