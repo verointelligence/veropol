@@ -1,17 +1,35 @@
 :root {
-    --bd-a: rgba(18, 18, 20, 0.045);
-    --bd-b: rgba(217, 67, 26, 0.055);
-    --bd-c: rgba(18, 18, 20, 0.06);
-    --bd-line: rgba(217, 67, 26, 0.32);
-    --bd-grid: rgba(18, 18, 20, 0.045);
+    --bd-a: rgba(217, 67, 26, 0.07);
+    --bd-b: rgba(217, 67, 26, 0.14);
+    --bd-c: rgba(240, 138, 36, 0.17);
+    --bd-d: rgba(240, 138, 36, 0.13);
+    --bd-line: rgba(217, 67, 26, 0.52);
+    --bd-line-soft: rgba(217, 67, 26, 0.24);
+    --bd-grid: rgba(217, 67, 26, 0.08);
+    --bd-glow-1: rgba(240, 138, 36, 0.34);
+    --bd-glow-2: rgba(217, 67, 26, 0.26);
+    --bd-glow-3: rgba(240, 138, 36, 0.18);
+    --bd-orb-1: rgba(240, 138, 36, 0.36);
+    --bd-orb-2: rgba(217, 67, 26, 0.24);
+    --bd-wash: linear-gradient(180deg, rgba(240, 138, 36, 0.14) 0%, rgba(240, 138, 36, 0.04) 34%, transparent 62%);
+    --bd-vignette: radial-gradient(ellipse 120% 90% at 50% 38%, transparent 58%, rgba(150, 70, 20, 0.12) 100%);
 }
 
 :root[data-theme="dark"] {
-    --bd-a: rgba(255, 255, 255, 0.032);
-    --bd-b: rgba(255, 106, 61, 0.05);
-    --bd-c: rgba(255, 255, 255, 0.045);
-    --bd-line: rgba(255, 106, 61, 0.34);
-    --bd-grid: rgba(255, 255, 255, 0.035);
+    --bd-a: rgba(255, 255, 255, 0.034);
+    --bd-b: rgba(255, 106, 61, 0.085);
+    --bd-c: rgba(255, 176, 77, 0.075);
+    --bd-d: rgba(255, 106, 61, 0.07);
+    --bd-line: rgba(255, 106, 61, 0.44);
+    --bd-line-soft: rgba(255, 106, 61, 0.17);
+    --bd-grid: rgba(255, 255, 255, 0.042);
+    --bd-glow-1: rgba(255, 106, 61, 0.17);
+    --bd-glow-2: rgba(255, 106, 61, 0.13);
+    --bd-glow-3: rgba(255, 176, 77, 0.06);
+    --bd-orb-1: rgba(255, 106, 61, 0.22);
+    --bd-orb-2: rgba(255, 176, 77, 0.13);
+    --bd-wash: linear-gradient(180deg, rgba(255, 106, 61, 0.06) 0%, transparent 38%);
+    --bd-vignette: radial-gradient(ellipse 120% 90% at 50% 38%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
 }
 
 body::before {
@@ -24,6 +42,65 @@ body::before {
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+}
+
+.backdrop::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bd-wash);
+}
+
+.backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bd-vignette);
+}
+
+.bd-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    will-change: transform;
+}
+
+.bd-orb-a {
+    width: 46vmax;
+    height: 46vmax;
+    top: -18vmax;
+    right: -12vmax;
+    background: var(--bd-orb-1);
+    animation: bd-drift-a 36s ease-in-out infinite alternate;
+}
+
+.bd-orb-b {
+    width: 40vmax;
+    height: 40vmax;
+    bottom: -20vmax;
+    left: -12vmax;
+    background: var(--bd-orb-2);
+    animation: bd-drift-b 44s ease-in-out infinite alternate;
+}
+
+@keyframes bd-drift-a {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        transform: translate3d(-6vmax, 5vmax, 0) scale(1.12);
+    }
+}
+
+@keyframes bd-drift-b {
+    from {
+        transform: translate3d(0, 0, 0) scale(1.05);
+    }
+
+    to {
+        transform: translate3d(7vmax, -4vmax, 0) scale(0.94);
+    }
 }
 
 .bd-shapes {
@@ -45,6 +122,10 @@ body::before {
     fill: var(--bd-c);
 }
 
+.bd-d {
+    fill: var(--bd-d);
+}
+
 .bd-line,
 .bd-v {
     fill: none;
@@ -61,6 +142,11 @@ body::before {
     stroke-linejoin: miter;
 }
 
+.bd-line-soft,
+.bd-v-soft {
+    stroke: var(--bd-line-soft);
+}
+
 .bd-grid {
     position: absolute;
     inset: 0;
@@ -68,16 +154,17 @@ body::before {
         linear-gradient(var(--bd-grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--bd-grid) 1px, transparent 1px);
     background-size: 72px 72px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 22%, #000 0%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 55% at 50% 22%, #000 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 24%, #000 0%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 62% at 50% 24%, #000 0%, transparent 100%);
 }
 
 .bd-glow {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(640px 460px at 92% -6%, var(--accent-soft), transparent 68%),
-        radial-gradient(520px 420px at -4% 104%, var(--accent-soft), transparent 70%);
+        radial-gradient(760px 540px at 92% -6%, var(--bd-glow-1), transparent 68%),
+        radial-gradient(620px 500px at -4% 104%, var(--bd-glow-2), transparent 70%),
+        radial-gradient(980px 520px at 50% 112%, var(--bd-glow-3), transparent 72%);
 }
 
 @media (max-width: 720px) {
@@ -87,5 +174,25 @@ body::before {
 
     .bd-v {
         stroke-width: 1.2;
+    }
+
+    .bd-orb {
+        filter: blur(56px);
+    }
+
+    .bd-orb-a {
+        width: 64vmax;
+        height: 64vmax;
+    }
+
+    .bd-orb-b {
+        width: 56vmax;
+        height: 56vmax;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bd-orb {
+        animation: none;
     }
 }
