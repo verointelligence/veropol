@@ -14,7 +14,6 @@ export default function Backdrop() {
                 <path className="bd-v" d="M1120 150 L1215 345 L1310 150" />
                 <path className="bd-v bd-v-soft" d="M110 610 L190 770 L270 610" />
             </svg>
-            <div className="bd-grid" />
             <div className="bd-glow" />
         </div>
     );

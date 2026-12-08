@@ -5,7 +5,6 @@
     --bd-d: rgba(240, 138, 36, 0.13);
     --bd-line: rgba(217, 67, 26, 0.52);
     --bd-line-soft: rgba(217, 67, 26, 0.24);
-    --bd-grid: rgba(217, 67, 26, 0.08);
     --bd-glow-1: rgba(240, 138, 36, 0.34);
     --bd-glow-2: rgba(217, 67, 26, 0.26);
     --bd-glow-3: rgba(240, 138, 36, 0.18);
@@ -22,7 +21,6 @@
     --bd-d: rgba(255, 106, 61, 0.07);
     --bd-line: rgba(255, 106, 61, 0.44);
     --bd-line-soft: rgba(255, 106, 61, 0.17);
-    --bd-grid: rgba(255, 255, 255, 0.042);
     --bd-glow-1: rgba(255, 106, 61, 0.17);
     --bd-glow-2: rgba(255, 106, 61, 0.13);
     --bd-glow-3: rgba(255, 176, 77, 0.06);
@@ -147,17 +145,6 @@ body::before {
     stroke: var(--bd-line-soft);
 }
 
-.bd-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(var(--bd-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--bd-grid) 1px, transparent 1px);
-    background-size: 72px 72px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 24%, #000 0%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 62% at 50% 24%, #000 0%, transparent 100%);
-}
-
 .bd-glow {
     position: absolute;
     inset: 0;
@@ -168,10 +155,6 @@ body::before {
 }
 
 @media (max-width: 720px) {
-    .bd-grid {
-        background-size: 56px 56px;
-    }
-
     .bd-v {
         stroke-width: 1.2;
     }

@@ -316,3 +316,345 @@
         padding-top: 110px;
     }
 }
+
+.auth-unified,
+.fb-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.fb-card {
+    width: min(600px, 100%);
+}
+
+.auth-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 24px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.auth-switch-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: var(--grad);
+    box-shadow: 0 6px 18px var(--accent-soft);
+    transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.auth-switch[data-active="in"] .auth-switch-thumb {
+    transform: translateX(100%);
+}
+
+.auth-switch button {
+    position: relative;
+    z-index: 1;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.auth-switch button.on {
+    color: #fff;
+}
+
+.auth-switch button:not(.on):hover {
+    color: var(--text);
+}
+
+.auth-stage {
+    position: relative;
+}
+
+.auth-pane {
+    animation: auth-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-stage[data-dir="right"] .auth-pane {
+    animation-name: auth-in-right;
+}
+
+@keyframes auth-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes auth-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(-36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.field span em {
+    margin-left: 6px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0.8;
+}
+
+.auth-busy {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    animation: vl-fade 0.25s ease both;
+}
+
+.vl {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.vl-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+}
+
+.vl-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    border-top-color: var(--accent);
+    animation: vl-spin 0.9s linear infinite;
+}
+
+.vl-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    animation: vl-pulse 1.8s ease-in-out infinite;
+}
+
+.vl-text {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.vl-sub {
+    max-width: 260px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+    opacity: 0;
+    animation: vl-fade 0.4s ease 2s forwards;
+}
+
+.vl-page {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    animation: vl-fade 0.28s ease 0.45s forwards;
+}
+
+@keyframes vl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes vl-pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.92);
+    }
+}
+
+@keyframes vl-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.auth-done {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 12px 0 6px;
+    text-align: center;
+}
+
+.auth-done h1 {
+    margin: 14px 0 6px;
+}
+
+.auth-done .auth-lead {
+    margin-bottom: 8px;
+}
+
+.auth-done-badge {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    font-size: 2.4rem;
+    animation: done-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both, done-ring 1.8s ease-out 0.5s infinite;
+}
+
+@keyframes done-pop {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes done-ring {
+    from {
+        box-shadow: 0 0 0 0 var(--accent-soft);
+    }
+
+    to {
+        box-shadow: 0 0 0 28px transparent;
+    }
+}
+
+.fb-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+.fb-topic {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.fb-topic i {
+    font-size: 1.2rem;
+    color: var(--muted);
+    transition: color 0.2s ease;
+}
+
+.fb-topic:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.fb-topic.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.fb-topic.on i {
+    color: var(--accent);
+}
+
+.fb-count {
+    margin: -8px 0 14px;
+    text-align: right;
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+.fb-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-pane {
+        animation: none;
+    }
+
+    .auth-switch-thumb {
+        transition: none;
+    }
+
+    .vl-logo,
+    .auth-done-badge {
+        animation: none;
+    }
+
+    .vl-ring {
+        animation-duration: 2.4s;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 24px;
+    }
+}

@@ -27,6 +27,7 @@ export default function Footer() {
                     <Link href="/methodology"><i className="ph ph-book-open-text" /> <span>Sources &amp; Methodology</span></Link>
                     <Link href="/privacy"><i className="ph ph-shield-check" /> <span>Privacy Policy</span></Link>
                     <Link href="/terms"><i className="ph ph-file-text" /> <span>Terms of Service</span></Link>
+                    <Link href="/feedback"><i className="ph ph-chat-circle-text" /> <span>Feedback</span></Link>
                 </div>
                 <div className="footer-col">
                     <h4>Contact</h4>
