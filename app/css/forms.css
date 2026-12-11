@@ -658,3 +658,7 @@
         padding: 24px;
     }
 }
+
+.vl-hold {
+    min-height: 100vh;
+}

@@ -86,11 +86,17 @@ export default function LoginForm({ next, initialMode = 'up' }) {
         setError('');
         setNotice('');
         try {
-            const result = await publicPost('/api/auth/code', { email });
+            const result = await publicPost('/api/auth/code', { email, intent: mode === 'up' ? 'signup' : 'signin' });
             if (result.ok) {
                 setCode('');
                 setWait(60);
                 move('code', 'left');
+            } else if (result.data && result.data.reason === 'account_exists') {
+                setDir('left');
+                setMode('in');
+                setStep('email');
+                setCode('');
+                setNotice('You already have a VERO account. Sign in below.');
             } else {
                 if (result.data && result.data.retryAfterSeconds) setWait(result.data.retryAfterSeconds);
                 setError(messageFor(result.data));
@@ -185,6 +191,7 @@ export default function LoginForm({ next, initialMode = 'up' }) {
                                     <span>Email</span>
                                     <input type="email" value={email} onChange={e => setEmail(e.target.value)} maxLength={254} autoComplete="email" inputMode="email" placeholder="name@example.com" required />
                                 </label>
+                                {notice ? <p className="auth-ok" role="status">{notice}</p> : null}
                                 {error ? <p className="auth-error" role="alert">{error}</p> : null}
                                 <button className="btn-primary auth-submit" type="submit" disabled={busy || wait > 0 || email.trim().length < 6}>{busy ? 'Sending...' : wait > 0 ? 'Wait ' + wait + 's' : 'Send code'}</button>
                             </form>

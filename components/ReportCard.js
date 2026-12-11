@@ -5,7 +5,7 @@ import { reportSlug } from '@/lib/slug';
 
 export default function ReportCard({ item, overview, eager = false, linkable = true }) {
     const cat = CATEGORIES[item.cat] || CATEGORIES.intel;
-    const image = validCover(item.image) ? proxied(item.image) : null;
+    const image = validCover(item.image) ? proxied(item.image, 640) : null;
     const stored = !item.web && linkable;
     const title = overview ? overview.title : item.title;
     const description = overview

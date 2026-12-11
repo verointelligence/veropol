@@ -37,11 +37,10 @@ export async function generateMetadata({ params }) {
 }
 
 async function coverFor(doc) {
+    if (validCover(doc.image)) return proxied(doc.image, 1280);
     try {
-        const engine = getEngine();
-        const og = await Promise.race([engine.og(doc.url), new Promise(r => setTimeout(() => r(null), 2500))]);
-        if (og) return proxied(og);
-        if (validCover(doc.image) && engine.imageAllowed(doc.image)) return proxied(doc.image);
+        const og = await Promise.race([getEngine().og(doc.url), new Promise(r => setTimeout(() => r(null), 3500))]);
+        if (og) return proxied(og, 1280);
     } catch {
         return null;
     }
@@ -115,7 +114,7 @@ export default async function ReportPage({ params }) {
                     </header>
                     {cover ? (
                         <figure className="report-cover">
-                            <img src={cover} alt="" referrerPolicy="no-referrer" decoding="async" />
+                            <img src={cover} alt="" referrerPolicy="no-referrer" decoding="async" fetchPriority="high" />
                             <figcaption>Image from {doc.source}</figcaption>
                         </figure>
                     ) : null}

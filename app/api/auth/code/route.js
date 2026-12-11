@@ -8,6 +8,6 @@ export async function POST(request) {
     if (blocked) return blocked;
     const body = await readJson(request);
     if (!body) return json({ ok: false, reason: 'bad_request' }, 400);
-    const result = await getAuth().requestCode({ email: body.email });
+    const result = await getAuth().requestCode({ email: body.email, intent: body.intent === 'signup' ? 'signup' : 'signin' });
     return result.ok ? json({ ok: true }) : failure(result);
 }

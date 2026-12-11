@@ -59,7 +59,7 @@ const JSON_LD = JSON.stringify({
             '@type': 'WebSite',
             '@id': SITE_URL + '/#website',
             name: SITE_NAME,
-            alternateName: ['VERO Global Intelligence', 'VERO Observatory', 'verointels'],
+            alternateName: ['VERO Global Intelligence', 'VERO Observatory', 'verointels', 'VEROINTELS', 'Vero Intels', 'Vero Intel', 'Veropol', 'Vero Pol'],
             url: SITE_URL + '/',
             inLanguage: 'en',
             publisher: { '@id': SITE_URL + '/#organization' }
@@ -70,7 +70,8 @@ const JSON_LD = JSON.stringify({
             name: SITE_NAME,
             url: SITE_URL + '/',
             logo: { '@type': 'ImageObject', url: SITE_URL + '/assets/icon-512.png', width: 512, height: 512 },
-            email: CONTACT_EMAIL
+            email: CONTACT_EMAIL,
+            sameAs: ['https://www.instagram.com/verointels/']
         }
     ]
 }).replace(/</g, '\\u003c');

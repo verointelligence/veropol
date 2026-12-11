@@ -99,7 +99,7 @@ export default async function ExplorePage({ searchParams }) {
                 <div className="search-hero-container">
                     <form className="search-bar massive" action="/explore" method="get" role="search">
                         <i className="ph ph-magnifying-glass search-icon" />
-                        <input type="text" name="q" defaultValue={state.q} maxLength={120} autoComplete="off" spellCheck={false} placeholder="Search any region, leader or crisis" aria-label="Search" />
+                        <input type="text" name="q" defaultValue={state.q} maxLength={120} autoComplete="off" spellCheck={false} placeholder="Search any region, leader, crisis or topic" aria-label="Search" />
                         {state.cat !== 'all' ? <input type="hidden" name="cat" value={state.cat} /> : null}
                         {state.range !== 'all' ? <input type="hidden" name="range" value={state.range} /> : null}
                         <button className="search-pulse-btn" type="submit" aria-label="Run search">

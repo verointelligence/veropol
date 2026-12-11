@@ -9,7 +9,7 @@ const securityHeaders = [
 const nextConfig = {
     poweredByHeader: false,
     reactStrictMode: true,
-    serverExternalPackages: ['mongoose'],
+    serverExternalPackages: ['mongoose', 'sharp'],
     async headers() {
         return [{ source: '/:path*', headers: securityHeaders }];
     }
