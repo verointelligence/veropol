@@ -109,3 +109,35 @@ export function DevelopingCard({ card, overview, linkable = true }) {
         </article>
     );
 }
+
+export function TopicCard({ topic, overview, linkable = true }) {
+    const data = { lead: topic.lead, tag: 'latest' };
+    return (
+        <article className="theater-card" data-topic={topic.id}>
+            <Cover className="theater-cover cv-dev" cover={null}>
+                <div className="theater-badge info"><i className={'ph ' + topic.icon} /> {topic.title}</div>
+            </Cover>
+            <div className="theater-info">
+                <h3><Link href={'/explore?cat=' + topic.id + '&range=7d'} prefetch={false}>{topic.title}</Link></h3>
+                <span className="theater-overview-label">VERO Overview</span>
+                <p className="theater-desc">{topic.desc}</p>
+                <div className="theater-stats">
+                    <div className="stat-box">
+                        <span className="stat-label">Reports (7d)</span>
+                        <span className="stat-val">{String(topic.total)}</span>
+                    </div>
+                    <div className="stat-box">
+                        <span className="stat-label">Latest source</span>
+                        <span className="stat-val">{topic.lead.source || 'VERO'}</span>
+                    </div>
+                </div>
+                <LiveBox data={data} overview={overview} linkable={linkable} />
+                <div className="theater-actions">
+                    <Link href={'/explore?cat=' + topic.id + '&range=7d'} className="btn-theater-action" prefetch={false}>
+                        <i className="ph ph-arrows-clockwise" /> Explore reports
+                    </Link>
+                </div>
+            </div>
+        </article>
+    );
+}

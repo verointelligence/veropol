@@ -10,7 +10,9 @@ const schema = new mongoose.Schema({
     badges: { type: [String], default: [] },
     banned: { type: Boolean, default: false },
     createdAt: { type: Date, default: Date.now },
-    usernameChangedAt: { type: Date }
+    usernameChangedAt: { type: Date },
+    avatar: { type: Buffer, select: false },
+    avatarVersion: { type: Number, default: 0 }
 });
 
 export default mongoose.models.User || mongoose.model('User', schema);

@@ -104,6 +104,10 @@ export default function Nav() {
             </Link>
             <div className={'nav-menu' + (open ? ' open' : '')} id="navMenu">
                 <div className="nav-center" id="navLinks">
+                    <Link href="/" className={'nav-link nav-home' + (pathname === '/' ? ' active' : '')} aria-label="Home" aria-current={pathname === '/' ? 'page' : undefined} onClick={() => setOpen(false)}>
+                        <svg className="nav-home-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.2 3.3a1.3 1.3 0 0 1 1.6 0l7.7 6.2c.3.25.5.6.5 1V19a2 2 0 0 1-2 2h-3.5v-5.5a1.2 1.2 0 0 0-1.2-1.2h-2.6a1.2 1.2 0 0 0-1.2 1.2V21H5.5a2 2 0 0 1-2-2v-8.5c0-.4.2-.75.5-1z" /></svg>
+                        <span className="nav-home-label">Home</span>
+                    </Link>
                     {LINKS.map(link => {
                         const active = pathname === link.href || pathname.startsWith(link.href + '/');
                         return (

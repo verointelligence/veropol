@@ -219,7 +219,7 @@ export default function LoginForm({ next, initialMode = 'up' }) {
                                 {notice ? <p className="auth-ok" role="status">{notice}</p> : null}
                                 <label className="field">
                                     <span>Username</span>
-                                    <input type="text" value={username} onChange={e => setUsername(e.target.value.toLowerCase())} maxLength={20} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="your_name" required />
+                                    <input type="text" value={username} onChange={e => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))} maxLength={20} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="your_name" required />
                                 </label>
                                 <label className="field">
                                     <span>Name <em>optional</em></span>

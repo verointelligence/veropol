@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleCard from '@/components/ArticleCard';
+import Avatar from '@/components/Avatar';
 import { listArticles } from '@/lib/articles';
 import { getPublicProfile } from '@/lib/auth/public';
 import { formatDate } from '@/lib/format';
@@ -34,7 +35,7 @@ export default async function ProfilePage({ params }) {
                     <Link href="/">Home</Link><span>/</span><span aria-current="page">@{profile.username}</span>
                 </nav>
                 <header className="account-head">
-                    <div className="avatar-circle" aria-hidden="true">{profile.displayName.slice(0, 1).toUpperCase()}</div>
+                    <Avatar username={profile.username} name={profile.displayName} version={profile.avatarVersion} />
                     <div>
                         <h1 dir="auto">{profile.displayName}</h1>
                         <p className="account-handle">@{profile.username} &middot; Joined {formatDate(profile.createdAt)}</p>

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { apiFetch, hasSessionMarker } from '@/lib/client/api';
+import { apiFetch, apiUpload, hasSessionMarker } from '@/lib/client/api';
+import Avatar from '@/components/Avatar';
 import { messageFor } from '@/lib/client/messages';
 import { BADGES } from '@/content/badges';
 
@@ -13,6 +14,8 @@ function Notice({ state }) {
 
 export default function AccountPanel() {
     const [me, setMe] = useState(null);
+    const [photoBusy, setPhotoBusy] = useState(false);
+    const [photoNote, setPhotoNote] = useState(null);
     const [loading, setLoading] = useState(true);
     const [displayName, setDisplayName] = useState('');
     const [bio, setBio] = useState('');
@@ -111,6 +114,48 @@ export default function AccountPanel() {
         }
     }
 
+    async function pickPhoto(event) {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file || photoBusy) return;
+        if (file.size > 2 * 1024 * 1024) {
+            setPhotoNote({ ok: false, text: messageFor({ reason: 'avatar_size' }) });
+            return;
+        }
+        setPhotoBusy(true);
+        setPhotoNote(null);
+        try {
+            const result = await apiUpload('/api/me/avatar', file);
+            if (result.ok) {
+                setMe(result.data.user);
+                setPhotoNote({ ok: true, text: 'Photo updated.' });
+            } else {
+                setPhotoNote({ ok: false, text: messageFor(result.data) });
+            }
+        } catch {
+            setPhotoNote({ ok: false, text: 'Network problem. Check your connection and try again.' });
+        }
+        setPhotoBusy(false);
+    }
+
+    async function removePhoto() {
+        if (photoBusy) return;
+        setPhotoBusy(true);
+        setPhotoNote(null);
+        try {
+            const result = await apiFetch('/api/me/avatar', { method: 'DELETE' });
+            if (result.ok) {
+                setMe(result.data.user);
+                setPhotoNote({ ok: true, text: 'Photo removed.' });
+            } else {
+                setPhotoNote({ ok: false, text: messageFor(result.data) });
+            }
+        } catch {
+            setPhotoNote({ ok: false, text: 'Network problem. Check your connection and try again.' });
+        }
+        setPhotoBusy(false);
+    }
+
     async function logout() {
         setBusy('logout');
         await apiFetch('/api/auth/logout', { method: 'POST', body: {} });
@@ -126,10 +171,18 @@ export default function AccountPanel() {
     return (
         <main className="account-page">
             <header className="account-head">
-                <div className="avatar-circle" aria-hidden="true">{me.displayName.slice(0, 1).toUpperCase()}</div>
+                <Avatar username={me.username} name={me.displayName} version={me.avatarVersion} />
                 <div>
                     <h1>{me.displayName}</h1>
                     <p className="account-handle">@{me.username}</p>
+                    <div className="avatar-actions">
+                        <label className={'btn-mini' + (photoBusy ? ' is-disabled' : '')}>
+                            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={pickPhoto} disabled={photoBusy} hidden />
+                            <i className="ph ph-camera" /> <span>{me.avatarVersion ? 'Change photo' : 'Add photo'}</span>
+                        </label>
+                        {me.avatarVersion ? <button type="button" className="btn-mini" onClick={removePhoto} disabled={photoBusy}><i className="ph ph-trash" /> <span>Remove</span></button> : null}
+                    </div>
+                    <Notice state={photoNote} />
                     <div className="badge-row">
                         {me.badges.filter(b => BADGES[b]).map(b => (
                             <span className="badge-chip" key={b}><i className={'ph ' + BADGES[b].icon} /> {BADGES[b].label}</span>
@@ -152,7 +205,7 @@ export default function AccountPanel() {
                 </form>
                 <form className="account-card" onSubmit={saveUsername}>
                     <h2>Username</h2>
-                    <label className="field"><span>Username</span><input type="text" value={username} onChange={e => setUsername(e.target.value.toLowerCase())} maxLength={20} autoCapitalize="none" spellCheck={false} disabled={Boolean(lockedUntil)} required /></label>
+                    <label className="field"><span>Username</span><input type="text" value={username} onChange={e => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))} maxLength={20} autoCapitalize="none" spellCheck={false} disabled={Boolean(lockedUntil)} required /></label>
                     <p className="auth-hint">{lockedUntil ? 'You can change it again on ' + lockedUntil.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.' : 'You can change your username once every 30 days.'}</p>
                     <Notice state={nameNote} />
                     <button className="btn-primary" type="submit" disabled={busy === 'username' || Boolean(lockedUntil) || username === me.username}>{busy === 'username' ? 'Saving...' : 'Change username'}</button>

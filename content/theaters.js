@@ -11,7 +11,7 @@ export const THEATER_SECTIONS = [
         title: "Strategic Watch",
         icon: "ph-binoculars",
         sub: "Diplomatic and economic flashpoints.",
-        ids: ["taiwan", "brics", "korea", "sahel"]
+        ids: ["brics", "korea", "sahel"]
     }
 ];
 

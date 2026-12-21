@@ -1,5 +1,6 @@
 import AutoRefresh from '@/components/AutoRefresh';
-import { DevelopingCard, TheaterCard } from '@/components/TheaterCard';
+import { DevelopingCard, TheaterCard, TopicCard } from '@/components/TheaterCard';
+import { loadTopics } from '@/lib/topics';
 import { THEATERS, THEATER_SECTIONS } from '@/content/theaters';
 import { dbReady } from '@/lib/db';
 import { theatersWithCovers } from '@/lib/news/engine';
@@ -24,7 +25,7 @@ async function loadData() {
 }
 
 export default async function LivePage() {
-    const data = await loadData();
+    const [data, topics] = await Promise.all([loadData(), loadTopics()]);
     const linkable = await dbReady();
     const overviews = new Map();
     if (linkable) await Promise.all(Object.keys(data.theaters).map(async id => {
@@ -35,6 +36,11 @@ export default async function LivePage() {
     }));
     const devMap = linkable ? await ingest((data.developing || []).map(d => d.lead).filter(Boolean), { warm: 0 }).catch(() => new Map()) : new Map();
     devMap.forEach((v, k) => overviews.set(k, v));
+    const topicLeads = topics.flatMap(section => section.cards.map(card => card.lead)).filter(Boolean);
+    const topicMap = linkable && topicLeads.length ? await ingest(topicLeads, { warm: 0 }).catch(() => new Map()) : new Map();
+    topicMap.forEach((value, key) => overviews.set(key, value));
+    const hasAny = Object.values(data.theaters || {}).some(t => t && t.lead);
+    const visible = id => !hasAny || Boolean(data.theaters[id] && data.theaters[id].lead);
     const overviewOf = lead => (lead ? overviews.get(reportSlug(lead.title, lead.url)) : undefined);
 
     return (
@@ -45,15 +51,28 @@ export default async function LivePage() {
                     <h1>Live Theaters</h1>
                     <p className="live-status"><span className="dot" /><span>Updated every 5 minutes.</span></p>
                 </header>
-                {THEATER_SECTIONS.map(section => (
+                {THEATER_SECTIONS.filter(section => section.ids.some(id => THEATERS[id] && visible(id))).map(section => (
                     <section className="live-section" key={section.key} id={section.key}>
                         <div className="live-section-head">
                             <h2><i className={'ph ' + section.icon} /> {section.title}</h2>
                             <p>{section.sub}</p>
                         </div>
                         <div className="flex-grid theaters-grid">
-                            {section.ids.filter(id => THEATERS[id]).map(id => (
+                            {section.ids.filter(id => THEATERS[id] && visible(id)).map(id => (
                                 <TheaterCard key={id} id={id} data={data.theaters[id]} overview={overviewOf(data.theaters[id] && data.theaters[id].lead)} linkable={linkable} />
+                            ))}
+                        </div>
+                    </section>
+                ))}
+                {topics.map(section => (
+                    <section className="live-section" key={section.key} id={section.key}>
+                        <div className="live-section-head">
+                            <h2><i className={'ph ' + section.icon} /> {section.title}</h2>
+                            <p>{section.sub}</p>
+                        </div>
+                        <div className="flex-grid theaters-grid">
+                            {section.cards.map(card => (
+                                <TopicCard key={card.id} topic={card} overview={overviewOf(card.lead)} linkable={linkable} />
                             ))}
                         </div>
                     </section>
