@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { THEATERS } from '@/content/theaters';
-import { timeAgo } from '@/lib/format';
+import { proxied, timeAgo, validCover } from '@/lib/format';
 import { reportSlug } from '@/lib/slug';
 
 const TAGS = { breaking: 'Breaking news', new: 'New', latest: 'Latest' };
@@ -114,7 +114,7 @@ export function TopicCard({ topic, overview, linkable = true }) {
     const data = { lead: topic.lead, tag: 'latest' };
     return (
         <article className="theater-card" data-topic={topic.id}>
-            <Cover className="theater-cover cv-dev" cover={null}>
+            <Cover className="theater-cover cv-dev" cover={validCover(topic.image) ? { url: proxied(topic.image, 960), page: topic.lead.url, label: topic.lead.source || '' } : null}>
                 <div className="theater-badge info"><i className={'ph ' + topic.icon} /> {topic.title}</div>
             </Cover>
             <div className="theater-info">

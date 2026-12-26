@@ -29,7 +29,6 @@ export default async function HomePage() {
                 <div className="home-grid">
                     <div className="home-copy">
                         <h1 className="home-title"><span>The world,</span> <em>verified.</em></h1>
-                        <p className="home-sub">Live conflict, diplomacy and economy monitoring from vetted sources.</p>
                         <HomeSearch />
                         <div className="home-chips">
                             {CHIPS.map(chip => (
@@ -89,7 +88,6 @@ export default async function HomePage() {
                 <section className="articles-cta" id="writers">
                     <div className="cta-copy">
                         <h2>Have analysis the world should read?</h2>
-                        <p>Publish signed articles on diplomacy, security and the global economy. Open to every verified member.</p>
                         <div className="cta-actions">
                             <Link href="/articles" className="btn-primary"><i className="ph ph-newspaper" /> <span>Read articles</span></Link>
                             <Link href="/articles/new" className="btn-ghost"><i className="ph ph-pen-nib" /> <span>Write for VERO</span></Link>
@@ -98,7 +96,7 @@ export default async function HomePage() {
                 </section>
                 <section className="transparency" id="transparency">
                     <div className="section-title">
-                        <h2>How VERO chooses what you read</h2>
+                        <h2>How we choose the news</h2>
                     </div>
                     <div className="flex-grid trans-grid">
                         <div className="trans-card">

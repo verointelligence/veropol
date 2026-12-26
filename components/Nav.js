@@ -96,7 +96,16 @@ export default function Nav() {
         applyTheme(current === 'dark' ? 'light' : 'dark', true);
     }
 
+    const tabs = [
+        { href: '/', label: 'Home', icon: 'ph-house' },
+        { href: '/live', label: 'Live', icon: 'ph-broadcast' },
+        { href: '/explore', label: 'Explore', icon: 'ph-compass' },
+        { href: '/articles', label: 'Articles', icon: 'ph-newspaper' },
+        { href: signedIn ? '/account' : '/login', label: signedIn ? 'Account' : 'Sign in', icon: 'ph-user-circle' }
+    ];
+
     return (
+        <>
         <nav className={'nav-container' + (scrolled ? ' scrolled' : '')} id="navbar">
             <Link href="/" className="brand" aria-label="VERO">
                 <img src="/assets/logo-96.webp" srcSet="/assets/logo-96.webp 1x, /assets/logo-192.webp 2x" width="36" height="36" alt="VERO" className="brand-logo" data-vl="1" />
@@ -133,5 +142,17 @@ export default function Nav() {
                 <i className="ph ph-list" />
             </button>
         </nav>
+        <nav className="tabbar" aria-label="Primary">
+            {tabs.map(tab => {
+                const active = tab.href === '/' ? pathname === '/' : pathname === tab.href || pathname.startsWith(tab.href + '/');
+                return (
+                    <Link key={tab.label} href={tab.href} className={active ? 'on' : ''} aria-current={active ? 'page' : undefined} prefetch={false}>
+                        <i className={'ph ' + tab.icon} aria-hidden="true" />
+                        <span>{tab.label}</span>
+                    </Link>
+                );
+            })}
+        </nav>
+        </>
     );
 }
