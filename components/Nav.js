@@ -91,9 +91,18 @@ export default function Nav() {
         };
     }, [pathname]);
 
-    function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme');
-        applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    function toggleTheme(event) {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            applyTheme(next, true);
+            return;
+        }
+        const box = event.currentTarget.getBoundingClientRect();
+        root.style.setProperty('--vx', box.left + box.width / 2 + 'px');
+        root.style.setProperty('--vy', box.top + box.height / 2 + 'px');
+        root.dataset.vt = next;
+        document.startViewTransition(() => applyTheme(next, true)).finished.finally(() => delete root.dataset.vt);
     }
 
     const tabs = [
@@ -147,7 +156,7 @@ export default function Nav() {
                 const active = tab.href === '/' ? pathname === '/' : pathname === tab.href || pathname.startsWith(tab.href + '/');
                 return (
                     <Link key={tab.label} href={tab.href} className={active ? 'on' : ''} aria-current={active ? 'page' : undefined} prefetch={false}>
-                        <i className={'ph ' + tab.icon} aria-hidden="true" />
+                        <i className={(active ? 'ph-fill ' : 'ph ') + tab.icon} aria-hidden="true" />
                         <span>{tab.label}</span>
                     </Link>
                 );

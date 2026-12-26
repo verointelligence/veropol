@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { apiFetch, apiUpload, hasSessionMarker } from '@/lib/client/api';
 import Avatar from '@/components/Avatar';
 import { messageFor } from '@/lib/client/messages';
+import VeroLoader from '@/components/VeroLoader';
 import { BADGES } from '@/content/badges';
 
 function Notice({ state }) {
@@ -163,7 +164,7 @@ export default function AccountPanel() {
     }
 
     if (loading || !me) {
-        return <main className="account-page"><p className="auth-lead">Loading your account...</p></main>;
+        return <main className="account-page"><div className="auth-busy"><VeroLoader label="Loading your account" /></div></main>;
     }
 
     const lockedUntil = me.canChangeUsernameAt ? new Date(me.canChangeUsernameAt) : null;

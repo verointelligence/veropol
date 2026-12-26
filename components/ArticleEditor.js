@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { apiFetch, hasSessionMarker } from '@/lib/client/api';
 import { messageFor } from '@/lib/client/messages';
+import VeroLoader from '@/components/VeroLoader';
 import { ARTICLE_CATEGORIES } from '@/lib/articles-core';
 import { CATEGORIES } from '@/lib/format';
 
@@ -60,7 +61,7 @@ export default function ArticleEditor({ mode = 'new', slug = '', authorUsername 
         setError(messageFor(result.data));
     }
 
-    if (allowed === null) return <main className="editor-page"><p className="auth-lead">Loading...</p></main>;
+    if (allowed === null) return <main className="editor-page"><div className="auth-busy"><VeroLoader label="Loading" /></div></main>;
     if (allowed === 'adult') return <main className="editor-page"><p className="auth-error">Publishing is limited to users aged 18 or older.</p></main>;
     if (allowed === 'owner') return <main className="editor-page"><p className="auth-error">You can only edit your own articles.</p></main>;
 
