@@ -137,3 +137,12 @@ html[data-vt="light"]::view-transition-old(root) { animation-duration: .8s; }
     .tabbar a:last-child { margin-top: auto; }
 }
 .nf-radar { width: 132px; height: 132px; color: var(--accent); }
+:root, :root[data-theme="light"] { --accent: #cf4500; --accent-soft: rgba(240,90,0,.13); --surface: rgba(255,255,255,.78); }
+:root[data-theme="dark"] { --accent: #ff5f0f; --accent-soft: rgba(255,95,15,.16); --surface: rgba(24,25,28,.74); }
+:root[data-theme="dark"] :is(.btn-primary, .search-pulse-btn, .filter-apply) { color: #180900; }
+.live-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; filter: blur(1px); }
+.nav-container, .tabbar, .pv-card, .svc-tile, .search-bar, .account-card, .articles-cta { background: var(--surface); backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.ph { font-family: 'Phosphor-Bold' !important; }
+.ph-fill.ph { font-family: 'Phosphor-Fill' !important; }
+.source-info .avatar-circle { width: 26px; height: 26px; font-size: .7rem; }
+.nf-big { margin: 0; font-size: clamp(4rem, 18vw, 8rem); font-weight: 800; line-height: 1; }

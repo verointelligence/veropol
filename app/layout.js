@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import Nav from '@/components/Nav';
+import Backdrop from '@/components/Backdrop';
 import Footer from '@/components/Footer';
 import { CONTACT_EMAIL, GA_ID, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
 import './css/style.css';
@@ -88,6 +89,7 @@ export default function RootLayout({ children }) {
             </head>
             <body>
                 <div className="toast-box" id="toastBox" role="status" />
+                <Backdrop />
                 <Nav />
                 {children}
                 <Footer />

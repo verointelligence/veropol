@@ -69,6 +69,7 @@ export default async function ArticlePage({ params }) {
                             </div>
                         ) : null}
                     </header>
+                    <figure className="report-cover"><img src={article.coverVersion ? '/api/articles/' + slug + '/cover?v=' + article.coverVersion : '/assets/BANNER.png'} alt="" /></figure>
                     <p className="report-lead" dir="auto">{article.summary}</p>
                     <div className="article-body" dir="auto">
                         {blocks.map((block, i) => {

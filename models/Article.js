@@ -9,7 +9,9 @@ const schema = new mongoose.Schema({
     authorId: { type: String, required: true, index: true, maxlength: 40 },
     status: { type: String, default: 'published', maxlength: 12 },
     createdAt: { type: Date, default: Date.now },
-    updatedAt: { type: Date }
+    updatedAt: { type: Date },
+    cover: { type: Buffer, select: false },
+    coverVersion: { type: Number, default: 0 }
 });
 
 schema.index({ createdAt: -1 });

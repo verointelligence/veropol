@@ -28,7 +28,7 @@ export default async function ProfilePage({ params }) {
     const profile = await getPublicProfile(username);
     if (!profile) notFound();
     const result = await listArticles({ authorId: profile.id, page: 1, size: 12 });
-    const items = result.items.map(item => ({ ...item, author: { displayName: profile.displayName, username: profile.username, badges: profile.badges } }));
+    const items = result.items.map(item => ({ ...item, author: { displayName: profile.displayName, username: profile.username, badges: profile.badges, avatarVersion: profile.avatarVersion } }));
     return (
         <div className="page-explore">
             <main className="container explore-main">
