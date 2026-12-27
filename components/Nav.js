@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { THEATERS, THEATER_SECTIONS } from '@/content/theaters';
 import { apiFetch, hasSessionMarker } from '@/lib/client/api';
 
 const LINKS = [
@@ -29,6 +30,7 @@ export default function Nav() {
     const [scrolled, setScrolled] = useState(false);
     const [theme, setTheme] = useState(null);
     const [signedIn, setSignedIn] = useState(false);
+    const [owner, setOwner] = useState(false);
 
     const applyTheme = useCallback((next, persist) => {
         document.documentElement.setAttribute('data-theme', next);
@@ -77,11 +79,15 @@ export default function Nav() {
         let cancelled = false;
         if (!hasSessionMarker()) {
             setSignedIn(false);
+            setOwner(false);
             return undefined;
         }
         apiFetch('/api/me')
             .then(result => {
-                if (!cancelled) setSignedIn(Boolean(result.ok && result.data && result.data.ok));
+                const user = result.ok && result.data && result.data.ok ? result.data.user : null;
+                if (cancelled) return;
+                setSignedIn(Boolean(user));
+                setOwner(Boolean(user && user.isAdmin && user.username === 'verointels'));
             })
             .catch(() => {
                 if (!cancelled) setSignedIn(false);
@@ -161,6 +167,18 @@ export default function Nav() {
                     </Link>
                 );
             })}
+            <div className="side-extra">
+                <Link href="/articles/new" className="btn-primary" prefetch={false}><i className="ph ph-pen-nib" /> <span>Write</span></Link>
+                <p>Theaters</p>
+                {THEATER_SECTIONS[0].ids.map(id => (
+                    <Link key={id} href={'/live/' + id} className={pathname === '/live/' + id ? 'on' : ''} prefetch={false}><i className={'ph ' + THEATERS[id].icon} /> <span>{THEATERS[id].title}</span></Link>
+                ))}
+                <div className="side-foot">
+                    {owner ? <Link href="/admin" prefetch={false}><i className="ph ph-shield-check" /> <span>Admin</span></Link> : null}
+                    <Link href="/feedback" prefetch={false}><i className="ph ph-chat-circle-text" /> <span>Feedback</span></Link>
+                    <Link href="/methodology" prefetch={false}><i className="ph ph-book-open-text" /> <span>Methodology</span></Link>
+                </div>
+            </div>
         </nav>
         </>
     );
