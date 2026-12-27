@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleCard from '@/components/ArticleCard';
 import Avatar from '@/components/Avatar';
+import SelfRedirect from '@/components/SelfRedirect';
 import { listArticles } from '@/lib/articles';
 import { getPublicProfile } from '@/lib/auth/public';
 import { formatDate } from '@/lib/format';
@@ -31,6 +32,7 @@ export default async function ProfilePage({ params }) {
     return (
         <div className="page-explore">
             <main className="container explore-main">
+                <SelfRedirect username={profile.username} />
                 <nav className="crumbs" aria-label="Breadcrumb">
                     <Link href="/">Home</Link><span>/</span><span aria-current="page">@{profile.username}</span>
                 </nav>

@@ -110,3 +110,30 @@ html[data-vt="light"]::view-transition-new(root) { z-index: 1; }
 @media (min-width: 1021px) { .home-chips { justify-content: flex-start; } }
 .tabbar { background: color-mix(in srgb, var(--surface-2) 93%, transparent); }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+:root, :root[data-theme="light"] { --bg: #f1f1ef; --bg-2: #e8e8e5; --surface: #fff; --surface-2: #fff; --glass: #fff; --text: #16181b; --muted: #5c6068; --line: #dededa; --accent: #b4321a; --accent-soft: #f6e4df; }
+:root[data-theme="dark"] { --bg: #101113; --bg-2: #222428; --surface: #18191c; --surface-2: #1f2023; --glass: #151619; --text: #ececee; --muted: #9b9ea6; --line: #2a2c31; --accent: #ff7052; --accent-soft: #33201c; }
+:root, :root[data-theme] { --r-sm: 10px; --r-md: 12px; --r-lg: 16px; --grad: var(--accent); }
+body::before { display: none; }
+.nav-container, .tabbar, .pv-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tabbar { background: var(--surface); }
+.search-bar { box-shadow: none; }
+.btn-primary, .btn-ghost, .btn-mini, .btn-theater-action, .filter-btn, .chip-link, .suggestion-pill, .filter-apply { border-radius: 12px; }
+.btn-primary, .btn-ghost { min-height: 48px; }
+.btn-primary, .btn-ghost, .btn-mini, .btn-theater-action, .chip-link, .suggestion-pill, .tabbar a, .card, .svc-tile { transition: transform .12s ease, background-color .2s, border-color .2s; }
+.btn-primary:active, .btn-ghost:active, .btn-mini:active, .btn-theater-action:active, .chip-link:active, .suggestion-pill:active, .card:active, .svc-tile:active { transform: scale(.97); }
+.svc-ico { background: none; }
+html[data-vt="dark"]::view-transition-new(root) { animation-duration: .8s; }
+html[data-vt="light"]::view-transition-old(root) { animation-duration: .8s; }
+@media (min-width: 1021px) {
+    body { padding-left: 232px; }
+    .nav-container { inset-inline: 232px 0; width: auto; padding-inline: 24px; }
+    .nav-tools { grid-column: 3; }
+    .nav-center, #accountBtn { display: none; }
+    .tabbar { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 0 auto 0 0; width: 232px; z-index: 200; padding: 80px 12px 16px; border-right: 1px solid var(--line); }
+    .tabbar a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 14px; border-radius: 12px; font-weight: 700; color: var(--muted); }
+    .tabbar a:hover { background: var(--bg); color: var(--text); }
+    .tabbar a.on { background: var(--accent-soft); color: var(--accent); }
+    .tabbar i { font-size: 1.5rem; }
+    .tabbar a:last-child { margin-top: auto; }
+}
+.nf-radar { width: 132px; height: 132px; color: var(--accent); }

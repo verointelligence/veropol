@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { headers } from 'next/headers';
+import Suggestions from '@/components/Suggestions';
+import { trendingChips } from '@/lib/suggest';
 import AutoRefresh from '@/components/AutoRefresh';
 import FilterDrawer from '@/components/FilterDrawer';
 import Pagination from '@/components/Pagination';
@@ -18,7 +20,6 @@ const PAGE_SIZE = 9;
 const CATS = new Set(['all', ...TOPIC_KEYS, ...REGION_KEYS]);
 const RANGE_KEYS = new Set(RANGES.map(r => r.key));
 const limiter = createLimiter({ limit: 60, windowMs: 60 * 1000 });
-const SUGGESTIONS = ['UN Security Council', 'BRICS', 'Taiwan Strait'];
 
 function readParams(sp) {
     const one = v => (Array.isArray(v) ? v[0] : v);
@@ -70,6 +71,7 @@ export default async function ExplorePage({ searchParams }) {
             failed = true;
         }
     }
+    const chips = await trendingChips();
     const articles = result ? result.articles : [];
     const linkable = await dbReady();
     const overviews = articles.length && linkable ? await ingest(articles, { warm: 0 }).catch(() => new Map()) : new Map();
@@ -115,9 +117,7 @@ export default async function ExplorePage({ searchParams }) {
                         </button>
                     </form>
                     <div className="search-suggestions">
-                        {SUGGESTIONS.map(s => (
-                            <Link key={s} className="suggestion-pill" href={href({ q: s, cat: 'all', range: 'all' })} prefetch={false}>{s}</Link>
-                        ))}
+                        <Suggestions items={chips} itemClass="suggestion-pill" current={state.q} personal />
                     </div>
                 </div>
                 <section className="controls-section" id="intelligence">

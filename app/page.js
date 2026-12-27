@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Suggestions from '@/components/Suggestions';
+import { trendingChips } from '@/lib/suggest';
 import HomeSearch from '@/components/HomeSearch';
 import LivePreview from '@/components/LivePreview';
 import ReportCard from '@/components/ReportCard';
@@ -17,9 +19,8 @@ function withTimeout(promise, ms, fallback) {
     return Promise.race([promise.catch(() => fallback), new Promise(resolve => setTimeout(() => resolve(fallback), ms))]);
 }
 
-const CHIPS = ['Taiwan Strait', 'Donald Trump', 'BRICS'];
-
 export default async function HomePage() {
+    const chips = await trendingChips();
     const initial = await withTimeout(previewRows(4), 1500, []);
     const latest = (await dbReady()) ? await withTimeout(latestReports(6), 2500, []) : [];
     const sourceCount = sources.TRUSTED_SOURCES.length;
@@ -31,9 +32,7 @@ export default async function HomePage() {
                         <h1 className="home-title"><span>The world,</span> <em>verified.</em></h1>
                         <HomeSearch />
                         <div className="home-chips">
-                            {CHIPS.map(chip => (
-                                <Link key={chip} className="chip-link" href={'/explore?q=' + encodeURIComponent(chip)}>{chip}</Link>
-                            ))}
+                            <Suggestions items={chips} itemClass="chip-link" />
                         </div>
                     </div>
                     <aside className="home-preview" aria-label="Live preview">

@@ -10,12 +10,13 @@ export default function ProfileNotFound() {
     return (
         <main className="nf-page">
             <div className="nf-card">
-                <div className="nf-code">
-                    <span>4</span>
-                    <img src="/assets/logo-192.webp" alt="" />
-                    <span>4</span>
-                </div>
-                <h1>No person found</h1>
+                <svg className="nf-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path className="radar-sweep" d="M12 12V2" />
+                </svg>
+                <h1>Off the radar</h1>
                 <p>Nobody on VERO uses this username. It may be mistyped, or the person changed it. Check the spelling or browse what authors are publishing.</p>
                 <NotFoundPath />
                 <div className="nf-actions">

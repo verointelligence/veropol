@@ -191,7 +191,7 @@ export default function AccountPanel() {
                     </div>
                 </div>
                 <div className="account-actions">
-                    <Link href={'/u/' + me.username} className="btn-ghost"><i className="ph ph-user" /> <span>Public profile</span></Link>
+                    <Link href={'/u/' + me.username + '?view=public'} className="btn-ghost"><i className="ph ph-user" /> <span>Public profile</span></Link>
                     <Link href="/articles/new" className="btn-primary"><i className="ph ph-pen-nib" /> <span>Write an article</span></Link>
                 </div>
             </header>
