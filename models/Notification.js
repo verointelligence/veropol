@@ -10,4 +10,4 @@ const schema = new mongoose.Schema({
 
 schema.index({ userId: 1, actorId: 1, type: 1 }, { unique: true });
 
-export default mongoose.models.Notification || mongoose.model('Notification', schema);
+export default mongoose.models.Notification || mongoose.model('Notification', schema, 'vero_notifications');

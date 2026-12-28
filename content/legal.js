@@ -85,14 +85,14 @@ export const LEGAL = {
                 title: 'Accounts',
                 body: [
                     'Accounts are available to persons aged 13 or older. VERO stores a username, an email address, a date of birth, and an optional display name, photo and short bio. The date of birth is used only to apply age requirements and is never displayed.',
-                    'The username, display name, photo, bio, badges, articles, edits, comments and follower counts are public. The email address is never displayed.'
+                    'The username, display name, photo, bio, badges, articles and follower counts are public. The email address is never displayed.'
                 ]
             },
             {
                 id: 'sign-in',
                 title: 'Sign-in',
                 body: [
-                    'VERO has no passwords. To sign in, VERO emails a one-time code to the address on the account. A code expires after ten minutes and works once. Email is delivered through Resend, which processes the address for that purpose.'
+                    'VERO has no passwords. To sign in, VERO emails a one-time code to the address on the account. A code expires after ten minutes and works once. Email is delivered through the Gmail API, which processes the address for that purpose.'
                 ]
             },
             {
@@ -106,7 +106,7 @@ export const LEGAL = {
                 id: 'activity-and-notifications',
                 title: 'Activity and notifications',
                 body: [
-                    'Articles, edit proposals, comments, reactions and follows are stored to operate the service. Articles and the history of their edits are public. In-app notifications can be switched off, in whole or by type, in the account settings. Browser alerts are shown only with the user\u2019s permission.'
+                    'Articles, follows, follow requests and notifications are stored to operate the service. Articles are public. A private account hides its follower and following lists from people it has not accepted. Notifications are deleted after 90 days.'
                 ]
             },
             {
@@ -120,14 +120,14 @@ export const LEGAL = {
                 id: 'providers',
                 title: 'Providers',
                 body: [
-                    'VERO relies on a small number of providers: the hosting provider, Google Analytics, Resend for email delivery, and news providers for reports. Each processes data under its own terms.'
+                    'VERO relies on a small number of providers: the hosting provider, Google Analytics, Google for email delivery, and news providers for reports. Each processes data under its own terms.'
                 ]
             },
             {
                 id: 'retention-and-rights',
                 title: 'Retention and rights',
                 body: [
-                    'An account and all associated content can be deleted at any time in the account settings. Access, correction or deletion of personal data can also be requested by email to ' + CONTACT_EMAIL + '.'
+                    'Access, correction or deletion of an account and its content can be requested by email to ' + CONTACT_EMAIL + '.'
                 ]
             },
             {

@@ -8,6 +8,7 @@ import { apiFetch, hasSessionMarker } from '@/lib/client/api';
 export default function Social({ username, followers, following }) {
     const [state, setState] = useState(null);
     const [modal, setModal] = useState(null);
+    const [failed, setFailed] = useState(false);
 
     async function refresh() {
         const result = await apiFetch('/api/social?view=state&u=' + username).catch(() => null);
@@ -23,7 +24,8 @@ export default function Social({ username, followers, following }) {
             window.location.assign('/login?next=/u/' + username);
             return;
         }
-        await apiFetch('/api/social', { method: 'POST', body: { action: state && state.status !== 'none' ? 'unfollow' : 'follow', username } });
+        const result = await apiFetch('/api/social', { method: 'POST', body: { action: state && state.status !== 'none' ? 'unfollow' : 'follow', username } }).catch(() => null);
+        setFailed(!result || !result.ok);
         refresh();
     }
 
@@ -39,6 +41,7 @@ export default function Social({ username, followers, following }) {
             <button type="button" className="btn-mini" onClick={() => open('followers')}><b>{followers}</b> Followers</button>
             <button type="button" className="btn-mini" onClick={() => open('following')}><b>{following}</b> Following</button>
             {state && state.self ? null : <button type="button" className={label === 'Follow' ? 'btn-primary' : 'btn-ghost'} onClick={toggle}>{label}</button>}
+            {failed ? <p className="auth-error" role="alert">That did not work. Try again.</p> : null}
             {modal ? (
                 <div className="sheet" onClick={() => setModal(null)}>
                     <div className="sheet-card" role="dialog" aria-modal="true" aria-label={modal.kind} onClick={e => e.stopPropagation()}>

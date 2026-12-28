@@ -10,4 +10,4 @@ const schema = new mongoose.Schema({
 schema.index({ from: 1, to: 1 }, { unique: true });
 schema.index({ to: 1, status: 1, createdAt: -1 });
 
-export default mongoose.models.Follow || mongoose.model('Follow', schema);
+export default mongoose.models.Follow || mongoose.model('Follow', schema, 'vero_follows');
