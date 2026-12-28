@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticleCard from '@/components/ArticleCard';
+import Badge from '@/components/Badge';
+import Social from '@/components/Social';
+import Follow from '@/models/Follow';
 import Avatar from '@/components/Avatar';
 import SelfRedirect from '@/components/SelfRedirect';
 import { listArticles } from '@/lib/articles';
@@ -28,6 +31,7 @@ export default async function ProfilePage({ params }) {
     const profile = await getPublicProfile(username);
     if (!profile) notFound();
     const result = await listArticles({ authorId: profile.id, page: 1, size: 12 });
+    const [followers, following] = await Promise.all([Follow.countDocuments({ to: profile.id, status: 'accepted' }), Follow.countDocuments({ from: profile.id, status: 'accepted' })]);
     const items = result.items.map(item => ({ ...item, author: { displayName: profile.displayName, username: profile.username, badges: profile.badges, avatarVersion: profile.avatarVersion } }));
     return (
         <div className="page-explore">
@@ -44,11 +48,12 @@ export default async function ProfilePage({ params }) {
                         {profile.bio ? <p className="auth-lead" dir="auto">{profile.bio}</p> : null}
                         <div className="badge-row">
                             {profile.badges.filter(b => BADGES[b]).map(b => (
-                                <span className="badge-chip" key={b}><i className={'ph ' + BADGES[b].icon} /> {BADGES[b].label}</span>
+                                <Badge key={b} id={b} date={(profile.badgeDates || {})[b] || (b === 'email_verified' ? profile.createdAt : null)} />
                             ))}
                         </div>
                     </div>
                 </header>
+                <Social username={profile.username} followers={followers} following={following} />
                 <section className="live-section">
                     <div className="live-section-head"><h2><i className="ph ph-newspaper" /> Articles</h2><p>{result.total} published</p></div>
                     {items.length ? (

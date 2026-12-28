@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch, apiUpload, hasSessionMarker } from '@/lib/client/api';
+import Badge from '@/components/Badge';
 import Avatar from '@/components/Avatar';
 import { messageFor } from '@/lib/client/messages';
 import VeroLoader from '@/components/VeroLoader';
@@ -15,6 +16,7 @@ function Notice({ state }) {
 
 export default function AccountPanel() {
     const [me, setMe] = useState(null);
+    const [section, setSection] = useState(0);
     const [photoBusy, setPhotoBusy] = useState(false);
     const [photoNote, setPhotoNote] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -186,17 +188,21 @@ export default function AccountPanel() {
                     <Notice state={photoNote} />
                     <div className="badge-row">
                         {me.badges.filter(b => BADGES[b]).map(b => (
-                            <span className="badge-chip" key={b}><i className={'ph ' + BADGES[b].icon} /> {BADGES[b].label}</span>
+                            <Badge key={b} id={b} date={(me.badgeDates || {})[b] || (b === 'email_verified' ? me.createdAt : null)} />
                         ))}
                     </div>
                 </div>
                 <div className="account-actions">
+                    <button type="button" className="btn-ghost" aria-pressed={Boolean(me.private)} onClick={async () => { const r = await apiFetch('/api/social', { method: 'POST', body: { action: 'privacy', private: !me.private } }); if (r.ok) setMe({ ...me, private: r.data.private }); }}><i className={'ph ' + (me.private ? 'ph-lock' : 'ph-lock-open')} /> <span>Private: {me.private ? 'On' : 'Off'}</span></button>
                     {me.isAdmin && me.username === 'verointels' ? <Link href="/admin" className="btn-ghost"><i className="ph ph-shield-check" /> <span>Admin</span></Link> : null}
                     <Link href={'/u/' + me.username + '?view=public'} className="btn-ghost"><i className="ph ph-user" /> <span>Public profile</span></Link>
                     <Link href="/articles/new" className="btn-primary"><i className="ph ph-pen-nib" /> <span>Write an article</span></Link>
                 </div>
             </header>
-            <div className="account-grid">
+            <div className="account-tabs">
+                {['Profile', 'Username', 'Email', 'Session'].map((name, i) => <button key={name} type="button" className={section === i ? 'on' : ''} aria-pressed={section === i} onClick={() => setSection(i)}>{name}</button>)}
+            </div>
+            <div className="account-grid" data-s={section}>
                 <form className="account-card" onSubmit={saveProfile}>
                     <h2>Profile</h2>
                     <label className="field"><span>Display name</span><input type="text" value={displayName} onChange={e => setDisplayName(e.target.value)} maxLength={40} required /></label>

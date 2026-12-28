@@ -31,6 +31,7 @@ export default function Nav() {
     const [theme, setTheme] = useState(null);
     const [signedIn, setSignedIn] = useState(false);
     const [owner, setOwner] = useState(false);
+    const [unread, setUnread] = useState(0);
 
     const applyTheme = useCallback((next, persist) => {
         document.documentElement.setAttribute('data-theme', next);
@@ -97,6 +98,14 @@ export default function Nav() {
         };
     }, [pathname]);
 
+    useEffect(() => {
+        if (!signedIn || pathname === '/notifications') {
+            setUnread(0);
+            return;
+        }
+        apiFetch('/api/social?view=count').then(r => setUnread(r.ok ? r.data.unread : 0)).catch(() => {});
+    }, [signedIn, pathname]);
+
     function toggleTheme(event) {
         const root = document.documentElement;
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -148,6 +157,12 @@ export default function Nav() {
                             <path d="M5 20c.9-4 3.6-6.2 7-6.2s6.1 2.2 7 6.2" />
                         </svg>
                     </Link>
+                    {signedIn ? (
+                        <Link href="/notifications" className="icon-btn notif-btn" aria-label={unread ? unread + ' new notifications' : 'Notifications'}>
+                            <i className="ph ph-bell" />
+                            {unread ? <span className="notif-badge">{unread > 9 ? '9+' : unread}</span> : null}
+                        </Link>
+                    ) : null}
                     <button id="themeToggle" className="theme-toggle-btn" type="button" aria-label="Toggle theme" onClick={toggleTheme}>
                         <i className={theme === 'dark' ? 'ph ph-sun' : 'ph ph-moon'} id="themeIcon" />
                     </button>

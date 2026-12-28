@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiFetch, apiUpload, hasSessionMarker } from '@/lib/client/api';
 import { messageFor } from '@/lib/client/messages';
 import VeroLoader from '@/components/VeroLoader';
@@ -13,6 +13,17 @@ export default function ArticleEditor({ mode = 'new', slug = '', authorUsername 
     const [summary, setSummary] = useState(initial ? initial.summary : '');
     const [body, setBody] = useState(initial ? initial.body : '');
     const [error, setError] = useState('');
+    const [sources, setSources] = useState(initial ? (initial.sources || []).join('\n') : '');
+    const [owner, setOwner] = useState(false);
+    const area = useRef(null);
+
+    function wrap(before, after) {
+        const el = area.current;
+        const from = el.selectionStart;
+        const to = el.selectionEnd;
+        setBody(body.slice(0, from) + before + (body.slice(from, to) || 'text') + after + body.slice(to));
+        el.focus();
+    }
     const [cover, setCover] = useState(null);
     const [busy, setBusy] = useState(false);
     const [allowed, setAllowed] = useState(null);
@@ -33,6 +44,7 @@ export default function ArticleEditor({ mode = 'new', slug = '', authorUsername 
                     return;
                 }
                 const user = result.data.user;
+                setOwner(user.isAdmin === true && user.username === 'verointels');
                 if (!user.isAdult) setAllowed('adult');
                 else if (mode === 'edit' && user.username !== authorUsername && !user.isAdmin) setAllowed('owner');
                 else setAllowed('yes');
@@ -54,7 +66,7 @@ export default function ArticleEditor({ mode = 'new', slug = '', authorUsername 
         }
         setBusy(true);
         setError('');
-        const payload = { title, category, summary, body };
+        const payload = { title, category, summary, body, sources: sources.split('\n') };
         const result = mode === 'edit'
             ? await apiFetch('/api/articles/' + slug, { method: 'PATCH', body: payload })
             : await apiFetch('/api/articles', { method: 'POST', body: payload });
@@ -83,14 +95,21 @@ export default function ArticleEditor({ mode = 'new', slug = '', authorUsername 
                 <label className="field">
                     <span>Category</span>
                     <select value={category} onChange={e => setCategory(e.target.value)}>
-                        {ARTICLE_CATEGORIES.map(key => <option key={key} value={key}>{CATEGORIES[key].label}</option>)}
+                        {ARTICLE_CATEGORIES.filter(key => owner || key !== 'announcement').map(key => <option key={key} value={key}>{CATEGORIES[key].label}</option>)}
                     </select>
                 </label>
                 <label className="field"><span>Cover image (optional, max 2 MB)</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e => setCover(e.target.files[0] || null)} /></label>
                 <label className="field"><span>Summary</span><textarea value={summary} onChange={e => setSummary(e.target.value)} maxLength={300} rows={3} required /></label>
                 <p className="auth-hint">{summary.length}/300</p>
-                <label className="field"><span>Article</span><textarea className="editor-body" value={body} onChange={e => setBody(e.target.value)} maxLength={30000} rows={18} required /></label>
+                <div className="avatar-actions">
+                    <button type="button" className="btn-mini" aria-label="Bold" onClick={() => wrap('**', '**')}><b>B</b></button>
+                    <button type="button" className="btn-mini" aria-label="Italic" onClick={() => wrap('*', '*')}><i>I</i></button>
+                    <button type="button" className="btn-mini" onClick={() => wrap('\n\n## ', '\n\n')}>Heading</button>
+                    <button type="button" className="btn-mini" onClick={() => wrap('\n\n- ', '\n\n')}>List</button>
+                </div>
+                <label className="field"><span>Article</span><textarea ref={area} className="editor-body" value={body} onChange={e => setBody(e.target.value)} maxLength={30000} rows={18} required /></label>
                 <p className="auth-hint">{body.length}/30,000. Use a blank line between paragraphs, a line starting with ## for a heading and lines starting with - for a list. At most 3 links.</p>
+                <label className="field"><span>Sources (optional, one https link per line)</span><textarea value={sources} onChange={e => setSources(e.target.value)} rows={3} maxLength={1600} /></label>
                 {error ? <p className="auth-error" role="alert">{error}</p> : null}
                 <div className="auth-links">
                     <button className="btn-primary" type="submit" disabled={busy}>{busy ? 'Publishing...' : mode === 'edit' ? 'Save changes' : 'Publish'}</button>

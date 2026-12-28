@@ -2,6 +2,8 @@ import connect from '@/lib/db';
 import User from '@/models/User';
 import Article from '@/models/Article';
 import Session from '@/models/Session';
+import Follow from '@/models/Follow';
+import Notification from '@/models/Notification';
 import { adminSet, guard, json, limits, requireUser } from '@/lib/auth/instance';
 import { readJson } from '@/lib/auth/http';
 import { isArticleSlug } from '@/lib/articles-core';
@@ -53,7 +55,7 @@ export async function POST(request) {
     if (!target) return json({ ok: false, reason: 'not_found' }, 404);
     if (body.action === 'badge' && BADGE_KEYS.includes(body.badge)) {
         const has = (target.badges || []).includes(body.badge);
-        await User.updateOne({ _id: id }, has ? { $pull: { badges: body.badge } } : { $addToSet: { badges: body.badge } });
+        await User.updateOne({ _id: id }, has ? { $pull: { badges: body.badge } } : { $addToSet: { badges: body.badge }, $set: { ['badgeDates.' + body.badge]: new Date() } });
         return json({ ok: true });
     }
     if (adminSet().has(target.email)) return json({ ok: false, reason: 'forbidden' }, 403);
@@ -64,6 +66,7 @@ export async function POST(request) {
     }
     if (body.action === 'delete_user') {
         await Promise.all([Session.deleteMany({ userId: id }), Article.deleteMany({ authorId: id })]);
+        await Promise.all([Follow.deleteMany({ $or: [{ from: id }, { to: id }] }), Notification.deleteMany({ $or: [{ userId: id }, { actorId: id }] })]);
         await User.deleteOne({ _id: id });
         return json({ ok: true });
     }

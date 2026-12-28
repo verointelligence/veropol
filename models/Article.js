@@ -10,6 +10,7 @@ const schema = new mongoose.Schema({
     status: { type: String, default: 'published', maxlength: 12 },
     createdAt: { type: Date, default: Date.now },
     updatedAt: { type: Date },
+    sources: { type: [String], default: [] },
     cover: { type: Buffer, select: false },
     coverVersion: { type: Number, default: 0 }
 });

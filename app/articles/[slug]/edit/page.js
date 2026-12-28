@@ -20,7 +20,7 @@ export default async function EditArticlePage({ params }) {
             mode="edit"
             slug={slug}
             authorUsername={article.author ? article.author.username : ''}
-            initial={{ title: article.title, category: article.category, summary: article.summary, body: article.body }}
+            initial={{ title: article.title, category: article.category, summary: article.summary, body: article.body, sources: article.sources }}
         />
     );
 }

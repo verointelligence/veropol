@@ -12,6 +12,7 @@ export async function PATCH(request, { params }) {
     if (session.response) return session.response;
     const body = await readJson(request, 40000);
     if (!body) return json({ ok: false, reason: 'bad_request' }, 400);
+    if (body.category === 'announcement' && !(session.user.username === 'verointels' && adminSet().has(session.user.email))) return json({ ok: false, reason: 'forbidden' }, 403);
     const result = await updateArticle(slug, session.user, body, adminSet().has(session.user.email));
     return result.ok ? json({ ok: true, slug: result.slug }) : failure(result);
 }

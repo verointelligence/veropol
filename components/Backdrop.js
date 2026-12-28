@@ -15,26 +15,27 @@ export default function Backdrop() {
             const w = canvas.width;
             const h = canvas.height;
             const dark = document.documentElement.getAttribute('data-theme') !== 'light';
-            const hues = dark ? ['255,90,10', '70,110,190', '130,140,160'] : ['240,90,0', '40,110,220', '0,150,140'];
-            const t = time / 9000;
+            const hues = dark ? ['255,95,15', '150,40,70', '45,95,170', '30,120,125', '255,140,60'] : ['255,110,30', '235,80,110', '60,135,240', '20,175,165', '255,170,70'];
+            const t = time / 5500;
             ctx.clearRect(0, 0, w, h);
-            hues.forEach((hue, band) => {
-                const base = h * (0.22 + band * 0.3);
-                for (let line = 0; line < 9; line++) {
-                    ctx.beginPath();
-                    for (let x = 0; x <= w + 24; x += 24) {
-                        const y = base + Math.sin(x / w * 4 + t + band * 2 + line * 0.13) * h * 0.11 + Math.sin(x / w * 9 - t * 0.7 + line * 0.2) * h * 0.03 + line * h * 0.012;
-                        if (x) ctx.lineTo(x, y);
-                        else ctx.moveTo(x, y);
-                    }
-                    ctx.strokeStyle = 'rgba(' + hue + ',' + (dark ? 0.16 : 0.2) * (1 - line / 11) + ')';
-                    ctx.lineWidth = line ? 1.2 : 26;
-                    ctx.stroke();
-                }
+            hues.forEach((hue, i) => {
+                const base = h * (0.08 + i * 0.22);
+                const edge = x => base + Math.sin(x / w * 3.4 + t * (i % 2 ? -1 : 1) + i * 1.7) * h * 0.12 + Math.sin(x / w * 7 + t * 0.6 + i) * h * 0.035;
+                const thick = x => h * (0.07 + 0.05 * Math.sin(x / w * 2.6 - t * 0.8 + i * 2));
+                const fill = ctx.createLinearGradient(0, 0, w, 0);
+                const alpha = dark ? 0.24 : 0.3;
+                fill.addColorStop(0, 'rgba(' + hue + ',0.03)');
+                fill.addColorStop(0.5 + 0.35 * Math.sin(t * 0.5 + i), 'rgba(' + hue + ',' + alpha + ')');
+                fill.addColorStop(1, 'rgba(' + hue + ',0.05)');
+                ctx.beginPath();
+                for (let x = 0; x <= w + 8; x += 8) ctx.lineTo(x, edge(x) - thick(x));
+                for (let x = w + 8; x >= 0; x -= 8) ctx.lineTo(x, edge(x) + thick(x));
+                ctx.fillStyle = fill;
+                ctx.fill();
             });
         };
         const size = () => {
-            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+            const ratio = 0.35;
             canvas.width = window.innerWidth * ratio;
             canvas.height = window.innerHeight * ratio;
             draw(last);
