@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SeekMark from '@/components/SeekMark';
 import NotFoundPath from '@/components/NotFoundPath';
 
 export const metadata = {
@@ -10,12 +11,7 @@ export default function ProfileNotFound() {
     return (
         <main className="nf-page">
             <div className="nf-card">
-                <svg className="nf-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <circle cx="12" cy="12" r="6" />
-                    <circle cx="12" cy="12" r="2" />
-                    <path className="radar-sweep" d="M12 12V2" />
-                </svg>
+                <SeekMark className="seek seek-solo" />
                 <h1>Off the radar</h1>
                 <p>Nobody on VERO uses this username. It may be mistyped, or the person changed it. Check the spelling or browse what authors are publishing.</p>
                 <NotFoundPath />

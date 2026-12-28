@@ -189,3 +189,15 @@ html[data-vt="light"]::view-transition-old(root) { animation-duration: .8s; }
 .person .avatar-circle { width: 44px; height: 44px; font-size: 1rem; }
 .admin-row.fresh { border-color: var(--accent); }
 @media (min-width: 720px) { .sheet { place-items: center; } .sheet-card { border-radius: 20px; } }
+.nf-404 { display: flex; align-items: center; justify-content: center; gap: .06em; margin: 0; font-family: var(--font-head); font-size: clamp(5rem, 24vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.nf-card .nf-404 { max-width: none; color: var(--text); }
+.seek { width: .84em; height: .84em; flex: none; color: var(--text); overflow: visible; }
+.seek-solo { width: 140px; height: 140px; }
+.seek-dot, .seek-ping { fill: var(--accent); transform-origin: 512px 512px; }
+.seek-dot { animation: seek 4s cubic-bezier(.65,0,.25,1) infinite; }
+.seek-ping { transform-origin: 674.5px 349.5px; opacity: 0; animation: ping 4s ease-out infinite; }
+@keyframes seek { 0%, 12% { transform: rotate(0); } 62%, 100% { transform: rotate(360deg); } }
+@keyframes ping { 0%, 62% { transform: scale(1); opacity: 0; } 63% { opacity: .5; } 90%, 100% { transform: scale(3); opacity: 0; } }
+:root[data-theme="light"] .brand-logo { content: url(/assets/logo-light-192.webp); }
+:root[data-theme="light"] :is(.banner-img, .report-cover img[src="/assets/BANNER.png"], .card-banner img[src="/assets/BANNER.png"]) { content: url(/assets/BANNER-light.png); }
+.brand-logo { background: none; }
