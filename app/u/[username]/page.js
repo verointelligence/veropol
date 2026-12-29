@@ -47,6 +47,7 @@ export default async function ProfilePage({ params }) {
                         <p className="account-handle">@{profile.username} &middot; Joined {formatDate(profile.createdAt)}</p>
                         {profile.bio ? <p className="auth-lead" dir="auto">{profile.bio}</p> : null}
                         <div className="badge-row">
+                            {profile.username === 'verointels' ? <Badge id="vero" /> : null}
                             {profile.badges.filter(b => BADGES[b]).map(b => (
                                 <Badge key={b} id={b} date={(profile.badgeDates || {})[b] || (b === 'email_verified' ? profile.createdAt : null)} />
                             ))}

@@ -33,7 +33,7 @@ export default function Footer() {
                     <h4>Contact</h4>
                     <a href={'mailto:' + CONTACT_EMAIL}><i className="ph ph-envelope-simple" /> <span><small>Secure Email</small>{CONTACT_EMAIL}</span></a>
                     <a href={'mailto:' + DEV_EMAIL}><i className="ph ph-envelope-simple-open" /> <span><small>Developers Email</small>{DEV_EMAIL}</span></a>
-                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"><i className="ph ph-discord-logo" /> <span><small>Community</small>Discord server</span></a>
+                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"><i className="brand-discord" aria-hidden="true" /> <span><small>Community</small>Discord server</span></a>
                     <a href="https://www.instagram.com/verointels/" target="_blank" rel="noopener noreferrer"><i className="ph ph-instagram-logo" /> <span><small>Instagram</small>@verointels</span></a>
                 </div>
             </div>

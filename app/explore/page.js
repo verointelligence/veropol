@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { headers } from 'next/headers';
+import HandleResults from '@/components/HandleResults';
 import Suggestions from '@/components/Suggestions';
 import { trendingChips } from '@/lib/suggest';
 import AutoRefresh from '@/components/AutoRefresh';
@@ -62,6 +63,7 @@ export default async function ExplorePage({ searchParams }) {
     const state = readParams(await searchParams);
     const h = await headers();
     const allowed = limiter.check(clientIp(h)).ok;
+    if (state.q.startsWith('@') && allowed) return <HandleResults query={state.q} />;
     let result = null;
     let failed = false;
     if (allowed) {
@@ -101,7 +103,7 @@ export default async function ExplorePage({ searchParams }) {
                 <div className="search-hero-container">
                     <form className="search-bar massive" action="/explore" method="get" role="search">
                         <i className="ph ph-magnifying-glass search-icon" />
-                        <input type="text" name="q" defaultValue={state.q} maxLength={120} autoComplete="off" spellCheck={false} placeholder="Search any region, leader, crisis or topic" aria-label="Search" />
+                        <input type="text" name="q" defaultValue={state.q} maxLength={120} autoComplete="off" spellCheck={false} placeholder="Search a topic, or @name" aria-label="Search" />
                         {state.cat !== 'all' ? <input type="hidden" name="cat" value={state.cat} /> : null}
                         {state.range !== 'all' ? <input type="hidden" name="range" value={state.range} /> : null}
                         <button className="search-pulse-btn" type="submit" aria-label="Run search">

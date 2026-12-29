@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PageJump from '@/components/PageJump';
 
 function sequence(current, total) {
     if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
@@ -23,6 +24,7 @@ export default function Pagination({ page, totalPages, hrefFor }) {
                 <span className="page-arrow" aria-disabled="true"><i className="ph ph-caret-left" /></span>
             )}
             <div className="page-center">
+                <PageJump total={totalPages} />
                 <div className="page-numbers">
                     {sequence(page, totalPages).map(p => (
                         typeof p === 'string' ? (

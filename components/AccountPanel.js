@@ -187,6 +187,7 @@ export default function AccountPanel() {
                     </div>
                     <Notice state={photoNote} />
                     <div className="badge-row">
+                        {me.username === 'verointels' ? <Badge id="vero" /> : null}
                         {me.badges.filter(b => BADGES[b]).map(b => (
                             <Badge key={b} id={b} date={(me.badgeDates || {})[b] || (b === 'email_verified' ? me.createdAt : null)} />
                         ))}

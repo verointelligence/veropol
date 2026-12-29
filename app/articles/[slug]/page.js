@@ -65,6 +65,7 @@ export default async function ArticlePage({ params }) {
                         <h1 className="report-title" dir="auto">{article.title}</h1>
                         <p className="report-meta">
                             {author ? <Link href={'/u/' + author.username}>{author.displayName}</Link> : <span>VERO member</span>}
+                            {author && author.username === 'verointels' ? <span><Badge id="vero" small /></span> : null}
                             {author ? <span>{author.badges.filter(b => b !== 'email_verified').map(b => <Badge key={b} id={b} small date={(author.badgeDates || {})[b]} />)}</span> : null}
                             <span>{formatDate(article.createdAt)}</span>
                             <span>{readingMinutes(article.body)} min read</span>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { THEATERS, THEATER_SECTIONS } from '@/content/theaters';
@@ -32,6 +32,8 @@ export default function Nav() {
     const [signedIn, setSignedIn] = useState(false);
     const [owner, setOwner] = useState(false);
     const [unread, setUnread] = useState(0);
+    const running = useRef(null);
+    const wanted = useRef('');
 
     const applyTheme = useCallback((next, persist) => {
         document.documentElement.setAttribute('data-theme', next);
@@ -108,7 +110,9 @@ export default function Nav() {
 
     function toggleTheme(event) {
         const root = document.documentElement;
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        const next = (wanted.current || root.getAttribute('data-theme')) === 'dark' ? 'light' : 'dark';
+        wanted.current = next;
+        if (running.current) running.current.skipTransition();
         if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             applyTheme(next, true);
             return;
@@ -117,8 +121,27 @@ export default function Nav() {
         root.style.setProperty('--vx', box.left + box.width / 2 + 'px');
         root.style.setProperty('--vy', box.top + box.height / 2 + 'px');
         root.dataset.vt = next;
-        document.startViewTransition(() => applyTheme(next, true)).finished.finally(() => delete root.dataset.vt);
+        const transition = document.startViewTransition(() => applyTheme(wanted.current, true));
+        running.current = transition;
+        transition.ready.catch(() => {});
+        transition.finished.finally(() => {
+            if (running.current !== transition) return;
+            running.current = null;
+            wanted.current = '';
+            delete root.dataset.vt;
+        });
     }
+
+    useEffect(() => {
+        const during = event => {
+            const button = document.getElementById('themeToggle');
+            if (!running.current || !button || button.contains(event.target)) return;
+            const box = button.getBoundingClientRect();
+            if (event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom) button.click();
+        };
+        window.addEventListener('click', during, true);
+        return () => window.removeEventListener('click', during, true);
+    }, []);
 
     const tabs = [
         { href: '/', label: 'Home', icon: 'ph-house' },
@@ -186,7 +209,7 @@ export default function Nav() {
                 <Link href="/articles/new" className="btn-primary" prefetch={false}><i className="ph ph-pen-nib" /> <span>Write</span></Link>
                 <p>Theaters</p>
                 {THEATER_SECTIONS[0].ids.map(id => (
-                    <Link key={id} href={'/live/' + id} className={pathname === '/live/' + id ? 'on' : ''} prefetch={false}><i className={'ph ' + THEATERS[id].icon} /> <span>{THEATERS[id].title}</span></Link>
+                    <Link key={id} href={'/live/' + id} className={pathname === '/live/' + id ? 'on' : ''} prefetch={false}><b className={'squircle sq-' + id}><i className={'ph-fill ph ' + THEATERS[id].icon} /></b> <span>{THEATERS[id].title}</span></Link>
                 ))}
                 <div className="side-foot">
                     {owner ? <Link href="/admin" prefetch={false}><i className="ph ph-shield-check" /> <span>Admin</span></Link> : null}
