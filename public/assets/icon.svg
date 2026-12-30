@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">VERO logo — dark theme</title>
+  <desc id="desc">The original VERO open circular mark with a single orange signal dot, in soft white for dark backgrounds.</desc>
+  <g fill="none" stroke="#ECECEE" stroke-width="65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 103 A153 153 0 1 0 404 215"/>
+  </g>
+  <circle cx="365" cy="147" r="32" fill="#FF5F0F"/>
+</svg>

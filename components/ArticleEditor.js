@@ -66,7 +66,7 @@ export default function ArticleEditor({ mode = 'new', slug = '', authorUsername 
         }
         setBusy(true);
         setError('');
-        const payload = { title, category, summary, body, sources: sources.split('\n') };
+        const payload = { title, category, summary, body, sources: sources.split('\n'), from: new URLSearchParams(window.location.search).get('from') || undefined };
         const result = mode === 'edit'
             ? await apiFetch('/api/articles/' + slug, { method: 'PATCH', body: payload })
             : await apiFetch('/api/articles', { method: 'POST', body: payload });

@@ -2,6 +2,8 @@ import connect from '@/lib/db';
 import User from '@/models/User';
 import Article from '@/models/Article';
 import Session from '@/models/Session';
+import Comment from '@/models/Comment';
+import Proposal from '@/models/Proposal';
 import Follow from '@/models/Follow';
 import Notification from '@/models/Notification';
 import { adminSet, guard, json, limits, requireUser } from '@/lib/auth/instance';
@@ -46,7 +48,7 @@ export async function POST(request) {
     const body = await readJson(request);
     if (!body) return json({ ok: false, reason: 'bad_request' }, 400);
     if (body.action === 'delete_article' && isArticleSlug(body.slug)) {
-        await Article.deleteOne({ slug: body.slug });
+        await Promise.all([Article.deleteOne({ slug: body.slug }), Comment.deleteMany({ slug: body.slug }), Proposal.deleteMany({ slug: body.slug })]);
         return json({ ok: true });
     }
     const id = String(body.id || '');
@@ -67,6 +69,7 @@ export async function POST(request) {
     if (body.action === 'delete_user') {
         await Promise.all([Session.deleteMany({ userId: id }), Article.deleteMany({ authorId: id })]);
         await Promise.all([Follow.deleteMany({ $or: [{ from: id }, { to: id }] }), Notification.deleteMany({ $or: [{ userId: id }, { actorId: id }] })]);
+        await Promise.all([Comment.deleteMany({ authorId: id }), Proposal.deleteMany({ authorId: id })]);
         await User.deleteOne({ _id: id });
         return json({ ok: true });
     }

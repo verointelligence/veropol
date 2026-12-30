@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Avatar from '@/components/Avatar';
+import Faces from '@/components/Faces';
 import { CATEGORIES, formatDate } from '@/lib/format';
 import { clip } from '@/lib/format';
 
@@ -18,7 +18,7 @@ export default function ArticleCard({ article }) {
                 <p className="card-desc" dir="auto">{clip(article.summary, 150)}</p>
                 <div className="card-footer">
                     <div className="source-info">
-                        {author ? <Avatar username={author.username} name={author.displayName} version={author.avatarVersion} /> : <i className="ph ph-user" />}
+                        {article.people && article.people.length ? <Faces people={article.people} /> : <i className="ph ph-user" />}
                         <span>{author ? author.displayName : 'VERO member'}</span>
                     </div>
                     <div className="read-more">Read <i className="ph ph-arrow-up-right" /></div>

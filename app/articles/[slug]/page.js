@@ -5,6 +5,8 @@ import { getArticle } from '@/lib/articles';
 import { isArticleSlug, parseBody, readingMinutes } from '@/lib/articles-core';
 import { CATEGORIES, formatDate, jsonLd } from '@/lib/format';
 import { SITE_URL } from '@/lib/site';
+import Talk from '@/components/Talk';
+import Faces from '@/components/Faces';
 import Badge from '@/components/Badge';
 
 export const dynamic = 'force-dynamic';
@@ -67,10 +69,12 @@ export default async function ArticlePage({ params }) {
                             {author ? <Link href={'/u/' + author.username}>{author.displayName}</Link> : <span>VERO member</span>}
                             {author && author.username === 'verointels' ? <span><Badge id="vero" small /></span> : null}
                             {author ? <span>{author.badges.filter(b => b !== 'email_verified').map(b => <Badge key={b} id={b} small date={(author.badgeDates || {})[b]} />)}</span> : null}
-                            <span>{formatDate(article.createdAt)}</span>
+                            <span>Published {formatDate(article.createdAt)}</span>
                             <span>{readingMinutes(article.body)} min read</span>
-                            {article.updatedAt ? <span>Updated {formatDate(article.updatedAt)}</span> : null}
+                            {article.updatedAt ? <span>Last edited {formatDate(article.updatedAt)}</span> : null}
                         </p>
+                        {(article.people || []).length > 1 ? <p className="report-meta"><Faces people={article.people} /> <span>{article.people.map(p => p.displayName).join(', ')}</span></p> : null}
+                        {article.from ? <p className="report-meta"><Link href={'/articles/' + article.from}>In response to another article</Link></p> : null}
                     </header>
                     <figure className="report-cover"><img src={article.coverVersion ? '/api/articles/' + slug + '/cover?v=' + article.coverVersion : '/assets/BANNER.png'} alt="" /></figure>
                     <p className="report-lead" dir="auto">{article.summary}</p>
@@ -87,6 +91,7 @@ export default async function ArticlePage({ params }) {
                         </div>
                     ) : null}
                     <ArticleActions slug={slug} authorUsername={author ? author.username : ''} />
+                    <Talk slug={slug} body={article.body} />
                     <p className="report-note">This article reflects the views of its author, not of VERO. <Link href="/terms">Terms</Link></p>
                 </article>
             </main>
