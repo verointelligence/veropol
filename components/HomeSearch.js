@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import SmartInput from '@/components/SmartInput';
 import { useRouter } from 'next/navigation';
 
 export default function HomeSearch() {
@@ -17,7 +18,7 @@ export default function HomeSearch() {
         <form className="home-search" role="search" autoComplete="off" onSubmit={submit}>
             <div className="search-bar massive">
                 <i className="ph ph-magnifying-glass search-icon" />
-                <input type="text" value={value} onChange={event => setValue(event.target.value)} maxLength={120} autoComplete="off" spellCheck={false} placeholder="Search a topic, or @name" aria-label="Search" />
+                <SmartInput onType={setValue} />
                 <button className="search-pulse-btn" type="submit" aria-label="Run search">
                     <svg className="radar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" />

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { headers } from 'next/headers';
 import HandleResults from '@/components/HandleResults';
+import SmartInput from '@/components/SmartInput';
+import { canonical } from '@/lib/wiki';
 import Suggestions from '@/components/Suggestions';
 import { trendingChips } from '@/lib/suggest';
 import AutoRefresh from '@/components/AutoRefresh';
@@ -68,7 +70,7 @@ export default async function ExplorePage({ searchParams }) {
     let failed = false;
     if (allowed) {
         try {
-            result = await getEngine().search({ q: state.q, category: state.cat, range: state.range, page: state.page, size: PAGE_SIZE, uiLang: 'en', detect: false, client: null });
+            result = await getEngine().search({ q: await canonical(state.q), category: state.cat, range: state.range, page: state.page, size: PAGE_SIZE, uiLang: 'en', detect: false, client: null });
         } catch {
             failed = true;
         }
@@ -103,7 +105,7 @@ export default async function ExplorePage({ searchParams }) {
                 <div className="search-hero-container">
                     <form className="search-bar massive" action="/explore" method="get" role="search">
                         <i className="ph ph-magnifying-glass search-icon" />
-                        <input type="text" name="q" defaultValue={state.q} maxLength={120} autoComplete="off" spellCheck={false} placeholder="Search a topic, or @name" aria-label="Search" />
+                        <SmartInput key={state.q} defaultValue={state.q} />
                         {state.cat !== 'all' ? <input type="hidden" name="cat" value={state.cat} /> : null}
                         {state.range !== 'all' ? <input type="hidden" name="range" value={state.range} /> : null}
                         <button className="search-pulse-btn" type="submit" aria-label="Run search">

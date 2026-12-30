@@ -7,50 +7,14 @@ export const LEGAL = {
         lead: 'How information reaches VERO, how outlets are chosen and what VERO never does.',
         updated: LEGAL_UPDATED,
         sections: [
-            {
-                id: 'how-information-reaches-vero',
-                title: 'How information reaches VERO',
-                body: [
-                    'VERO does not write news. It reads the public RSS feeds that vetted outlets publish and adds results from a licensed news aggregation interface. Only outlets on the vetted list can appear. Every report is shown in the language its publisher used.'
-                ]
-            },
-            {
-                id: 'how-outlets-are-chosen',
-                title: 'How outlets are chosen',
-                body: [
-                    'VERO selects established outlets with a public editorial process, a large audience and a track record of issuing corrections. Perspectives are deliberately mixed: Arab regional media, European public and independent media, United Nations reporting, and US-based wire services and non-profit broadcasters.',
-                    'No outlet is perfectly neutral, and VERO does not claim otherwise. Some outlets on the list are funded or owned by states or state-linked groups. They are included for regional perspective, and the region of each outlet is shown so that readers can weigh its viewpoint.',
-                    'When the vetted sources hold little on a topic, Explore adds reports from the wider web. These are labeled Web and are not part of the vetted list.'
-                ]
-            },
-            {
-                id: 'how-results-are-ranked',
-                title: 'How results are compared and ranked',
-                body: [
-                    'Results are ranked by how closely a headline and description match the search, how relevant they are to geopolitics, and how recent they are. Duplicate headlines are removed. Different reports are never merged, rewritten or summarized into one, so differences between outlets stay visible.'
-                ]
-            },
-            {
-                id: 'vero-overviews',
-                title: 'VERO overviews',
-                body: [
-                    'Every report on VERO has its own page. The page opens with a VERO overview: a short, original summary that places the report in context, followed by the publisher\u2019s headline and a link to the full report. An overview never replaces the original and is never presented as the publisher\u2019s own words.'
-                ]
-            },
-            {
-                id: 'what-vero-does-not-do',
-                title: 'What VERO does not do',
-                body: [
-                    'VERO does not copy full articles, bypass paywalls, use anonymous blogs or social media posts as sources, or sell placement. Every report links to the original publisher.'
-                ]
-            },
-            {
-                id: 'corrections',
-                title: 'Corrections',
-                body: [
-                    'If a page appears misleading, or a source should be added or removed, report it by email to ' + CONTACT_EMAIL + ' or in the VERO Discord server.'
-                ]
-            }
+            { id: 'where-the-news-comes-from', title: 'Where the news comes from', body: ['VERO reads the public RSS feeds of 18 established outlets, listed by name and region, and adds results from the GNews service.', 'When those hold little, Explore also searches Bing News and Google News. These results are labelled Web. They are not vetted by VERO.'] },
+            { id: 'how-outlets-are-chosen', title: 'How outlets are chosen', body: ['We look for a public editorial process, a wide audience and a record of corrections, across Arab, European, United Nations and US media.', 'No outlet is neutral. Some are funded or owned by states or state-linked groups. Read the name and region on every report.'] },
+            { id: 'where-ai-is-used', title: 'Where AI is used', body: ['Non-English headlines and snippets are machine translated. VERO overviews are written by an AI model from the headline, the snippet and limited background. No human editor reviews each one before it appears.', 'Automated checks reject overviews with unsupported numbers, quotation marks or long copied passages. Checks cannot catch every error. The original report is the authority.'] },
+            { id: 'how-results-are-ordered', title: 'How results are ordered', body: ['Match with your search, relevance to world affairs and recency. There is no paid placement and no personal profile behind the ranking.'] },
+            { id: 'search-suggestions', title: 'Search suggestions', body: ['What you type is sent through our server to Wikipedia to suggest names and topics. Short descriptions and photos come from Wikipedia. Flags load from flagcdn.com.'] },
+            { id: 'articles-and-discussion', title: 'Articles and discussion', body: ['Articles, comments and edits belong to their authors and are published without prior review. An edit changes an article only when its author accepts it.'] },
+            { id: 'about-our-code', title: 'About our code', body: ['VERO is proprietary software. We explain how it behaves, not how it is secured.'] },
+            { id: 'corrections', title: 'Corrections', body: ['Tell us what is wrong through the Feedback page or veropol@proton.me. We remove or correct what does not hold up.'] }
         ]
     },
     privacy: {

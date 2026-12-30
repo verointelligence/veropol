@@ -209,7 +209,7 @@ export default function Nav() {
                 <Link href="/articles/new" className="btn-primary" prefetch={false}><i className="ph ph-pen-nib" /> <span>Write</span></Link>
                 <p>Theaters</p>
                 {THEATER_SECTIONS[0].ids.map(id => (
-                    <Link key={id} href={'/live/' + id} className={pathname === '/live/' + id ? 'on' : ''} prefetch={false}><b className={'squircle sq-' + id}><i className={'ph-fill ph ' + THEATERS[id].icon} /></b> <span>{THEATERS[id].title}</span></Link>
+                    <Link key={id} href={'/live/' + id} className={pathname === '/live/' + id ? 'on' : ''} prefetch={false}><b className={'squircle sq-' + id}></b> <span>{THEATERS[id].title}</span></Link>
                 ))}
                 <div className="side-foot">
                     {owner ? <Link href="/admin" prefetch={false}><i className="ph ph-shield-check" /> <span>Admin</span></Link> : null}

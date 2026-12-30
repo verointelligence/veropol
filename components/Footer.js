@@ -24,6 +24,7 @@ export default function Footer() {
                 </div>
                 <div className="footer-col">
                     <h4>Transparency</h4>
+                    <Link href="/identity"><i className="ph ph-palette" /> <span>Visual Identity</span></Link>
                     <Link href="/methodology"><i className="ph ph-book-open-text" /> <span>Sources &amp; Methodology</span></Link>
                     <Link href="/privacy"><i className="ph ph-shield-check" /> <span>Privacy Policy</span></Link>
                     <Link href="/terms"><i className="ph ph-file-text" /> <span>Terms of Service</span></Link>
