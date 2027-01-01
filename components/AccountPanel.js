@@ -230,7 +230,7 @@ export default function AccountPanel() {
                         </form>
                     ) : (
                         <form onSubmit={confirmEmail}>
-                            <label className="field"><span>Code sent to {newEmail}</span><input className="code-input" type="text" value={emailCode} onChange={e => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" maxLength={6} placeholder="000000" required /></label>
+                            <label className="field"><span>Code sent to {newEmail}</span><input className="code-input" type="text" value={emailCode} onChange={e => { const v = e.target.value.replace(/\D/g, '').slice(0, 6); const form = e.target.form; setEmailCode(v); if (v.length === 6 && v !== emailCode && busy !== 'email') setTimeout(() => form.requestSubmit(), 120); }} inputMode="numeric" autoComplete="one-time-code" placeholder="000000" required /></label>
                             <Notice state={emailNote} />
                             <div className="auth-links">
                                 <button className="btn-primary" type="submit" disabled={busy === 'email' || emailCode.length !== 6}>Confirm email</button>

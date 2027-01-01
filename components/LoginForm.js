@@ -202,7 +202,7 @@ export default function LoginForm({ next, initialMode = 'up' }) {
                                 <p className="auth-lead">We sent a 6-digit code to <b>{email}</b>. It expires in 10 minutes.</p>
                                 <label className="field">
                                     <span>Code</span>
-                                    <input ref={codeRef} className="code-input" type="text" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" required />
+                                    <input ref={codeRef} className={'code-input' + (busy ? ' checking' : code.length === 6 && error ? ' shake' : '')} type="text" value={code} onChange={e => { const v = e.target.value.replace(/\D/g, '').slice(0, 6); const form = e.target.form; setCode(v); if (v.length === 6 && v !== code && !busy) setTimeout(() => form.requestSubmit(), 120); }} inputMode="numeric" autoComplete="one-time-code" placeholder="000000" required />
                                 </label>
                                 {error ? <p className="auth-error" role="alert">{error}</p> : null}
                                 <button className="btn-primary auth-submit" type="submit" disabled={busy || code.length !== 6}>{busy ? 'Checking...' : 'Continue'}</button>

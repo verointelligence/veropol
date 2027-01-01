@@ -238,3 +238,13 @@ span.ac-face { display: grid; place-items: center; background: var(--bg-2); font
 .id-card { display: grid; gap: 8px; padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
 .id-card img { width: 100%; border-radius: 12px; }
 .id-chip { height: 90px; border-radius: 12px; border: 1px solid var(--line); }
+.live-bg { filter: none; transform: none; }
+.pv-card, .svc-tile, .search-bar, .account-card, .articles-cta, .card, .theater-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav-container, .tabbar { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+:root[data-theme="light"] { --surface: rgba(255,255,255,.9); }
+:root[data-theme="dark"] { --surface: rgba(24,25,28,.9); }
+.card-banner:not(.noimg), .theater-cover.has-photo { animation: none; background: var(--bg-2); }
+.theme-wave { position: fixed; width: 320vmax; height: 320vmax; border-radius: 50%; pointer-events: none; z-index: 998; background: radial-gradient(closest-side, transparent 58%, color-mix(in srgb, var(--accent) 22%, transparent) 78%, color-mix(in srgb, var(--bg) 85%, transparent) 90%, transparent); }
+html.theming body, html.theming body * { transition: background-color .45s, color .45s, border-color .45s !important; }
+.code-input.checking { animation: codepulse .8s ease-in-out infinite alternate; border-color: var(--accent); }
+@keyframes codepulse { to { box-shadow: 0 0 0 5px var(--accent-soft); } }

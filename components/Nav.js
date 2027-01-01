@@ -32,8 +32,7 @@ export default function Nav() {
     const [signedIn, setSignedIn] = useState(false);
     const [owner, setOwner] = useState(false);
     const [unread, setUnread] = useState(0);
-    const running = useRef(null);
-    const wanted = useRef('');
+    const fading = useRef(0);
 
     const applyTheme = useCallback((next, persist) => {
         document.documentElement.setAttribute('data-theme', next);
@@ -110,38 +109,20 @@ export default function Nav() {
 
     function toggleTheme(event) {
         const root = document.documentElement;
-        const next = (wanted.current || root.getAttribute('data-theme')) === 'dark' ? 'light' : 'dark';
-        wanted.current = next;
-        if (running.current) running.current.skipTransition();
-        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            applyTheme(next, true);
-            return;
-        }
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         const box = event.currentTarget.getBoundingClientRect();
-        root.style.setProperty('--vx', box.left + box.width / 2 + 'px');
-        root.style.setProperty('--vy', box.top + box.height / 2 + 'px');
-        root.dataset.vt = next;
-        const transition = document.startViewTransition(() => applyTheme(wanted.current, true));
-        running.current = transition;
-        transition.ready.catch(() => {});
-        transition.finished.finally(() => {
-            if (running.current !== transition) return;
-            running.current = null;
-            wanted.current = '';
-            delete root.dataset.vt;
-        });
+        root.classList.add('theming');
+        applyTheme(next, true);
+        clearTimeout(fading.current);
+        fading.current = setTimeout(() => root.classList.remove('theming'), 500);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const wave = document.createElement('span');
+        wave.className = 'theme-wave';
+        wave.style.left = box.left + box.width / 2 + 'px';
+        wave.style.top = box.top + box.height / 2 + 'px';
+        document.body.appendChild(wave);
+        wave.animate([{ transform: 'translate(-50%, -50%) scale(0)', opacity: 1 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.3,.6,.3,1)' }).finished.finally(() => wave.remove());
     }
-
-    useEffect(() => {
-        const during = event => {
-            const button = document.getElementById('themeToggle');
-            if (!running.current || !button || button.contains(event.target)) return;
-            const box = button.getBoundingClientRect();
-            if (event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom) button.click();
-        };
-        window.addEventListener('click', during, true);
-        return () => window.removeEventListener('click', during, true);
-    }, []);
 
     const tabs = [
         { href: '/', label: 'Home', icon: 'ph-house' },

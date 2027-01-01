@@ -28,21 +28,21 @@ export default function Backdrop() {
                 fill.addColorStop(0.5 + 0.35 * Math.sin(t * 0.5 + i), 'rgba(' + hue + ',' + alpha + ')');
                 fill.addColorStop(1, 'rgba(' + hue + ',0.05)');
                 ctx.beginPath();
-                for (let x = 0; x <= w + 8; x += 8) ctx.lineTo(x, edge(x) - thick(x));
-                for (let x = w + 8; x >= 0; x -= 8) ctx.lineTo(x, edge(x) + thick(x));
+                for (let x = 0; x <= w + 3; x += 3) ctx.lineTo(x, edge(x) - thick(x));
+                for (let x = w + 3; x >= 0; x -= 3) ctx.lineTo(x, edge(x) + thick(x));
                 ctx.fillStyle = fill;
                 ctx.fill();
             });
         };
         const size = () => {
-            const ratio = 0.35;
+            const ratio = 0.09;
             canvas.width = window.innerWidth * ratio;
             canvas.height = window.innerHeight * ratio;
             draw(last);
         };
         const loop = time => {
             frame = requestAnimationFrame(loop);
-            if (time - last < 33) return;
+            if (time - last < 50) return;
             last = time;
             draw(time);
         };
