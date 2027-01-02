@@ -16,7 +16,7 @@ export default function Backdrop() {
             const h = canvas.height;
             const dark = document.documentElement.getAttribute('data-theme') !== 'light';
             const hues = dark ? ['255,95,15', '150,40,70', '45,95,170', '30,120,125', '255,140,60'] : ['255,110,30', '235,80,110', '60,135,240', '20,175,165', '255,170,70'];
-            const t = time / 4500;
+            const t = time / 7000;
             ctx.clearRect(0, 0, w, h);
             hues.forEach((hue, i) => {
                 const base = h * (0.08 + i * 0.22);
@@ -35,14 +35,14 @@ export default function Backdrop() {
             });
         };
         const size = () => {
-            const ratio = 0.09;
+            const ratio = 0.35;
             canvas.width = window.innerWidth * ratio;
             canvas.height = window.innerHeight * ratio;
             draw(last);
         };
         const loop = time => {
             frame = requestAnimationFrame(loop);
-            if (time - last < 50) return;
+            if (time - last < 33) return;
             last = time;
             draw(time);
         };

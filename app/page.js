@@ -71,7 +71,6 @@ export default async function HomePage() {
                     <section className="home-latest" id="latest">
                         <div className="home-latest-head">
                             <h2>Latest VERO overviews</h2>
-                            <Link href="/live" className="btn-ghost"><i className="ph ph-broadcast" /> <span>See Live</span></Link>
                         </div>
                         <div className="flex-grid news-grid">
                             {latest.map(d => (
@@ -82,6 +81,7 @@ export default async function HomePage() {
                                 />
                             ))}
                         </div>
+                        <div className="more-row"><Link href="/reports" className="btn-primary"><span>All reports</span> <i className="ph ph-arrow-right" /></Link></div>
                     </section>
                 ) : null}
                 <section className="articles-cta" id="writers">

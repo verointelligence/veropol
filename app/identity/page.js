@@ -1,13 +1,17 @@
+import OwnerOnly from '@/components/OwnerOnly';
+
 export const metadata = {
+    robots: { index: false, follow: false },
     title: 'Visual Identity',
     description: 'The mark, colours, type and voice of VERO.',
     alternates: { canonical: '/identity' }
 };
 
-const COLORS = [['Signal', '#FF5F0F', 'The dot. Action.'], ['Ember', '#CF4500', 'Signal on light.'], ['Ink', '#101113', 'Night desk.'], ['Paper', '#F1F1EF', 'Morning edition.']];
+const COLORS = [['Signal', '#FF8F45', 'Bright. Dots and highlights.'], ['Ember', '#A63603', 'Deep. Buttons and action.'], ['Ink', '#101113', 'Night desk.'], ['Paper', '#F1F1EF', 'Morning edition.']];
 
 export default function Page() {
     return (
+        <OwnerOnly>
         <main className="doc-page">
             <header className="doc-head">
                 <p className="doc-eyebrow">Visual Identity</p>
@@ -37,5 +41,6 @@ export default function Page() {
             <h2>Banner</h2>
             <div className="id-card"><img src="/assets/BANNER.png" alt="VERO banner" /></div>
         </main>
+        </OwnerOnly>
     );
 }

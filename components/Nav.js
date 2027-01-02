@@ -32,7 +32,7 @@ export default function Nav() {
     const [signedIn, setSignedIn] = useState(false);
     const [owner, setOwner] = useState(false);
     const [unread, setUnread] = useState(0);
-    const fading = useRef(0);
+    const flip = useRef(null);
 
     const applyTheme = useCallback((next, persist) => {
         document.documentElement.setAttribute('data-theme', next);
@@ -107,21 +107,53 @@ export default function Nav() {
         apiFetch('/api/social?view=count').then(r => setUnread(r.ok ? r.data.unread : 0)).catch(() => {});
     }, [signedIn, pathname]);
 
+    useEffect(() => {
+        const during = event => {
+            const button = document.getElementById('themeToggle');
+            if (!flip.current || !button || button.contains(event.target)) return;
+            const box = button.getBoundingClientRect();
+            if (event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom) button.click();
+        };
+        window.addEventListener('click', during, true);
+        return () => window.removeEventListener('click', during, true);
+    }, []);
+
     function toggleTheme(event) {
+        if (flip.current) {
+            flip.current();
+            return;
+        }
         const root = document.documentElement;
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        const from = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const to = from === 'dark' ? 'light' : 'dark';
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            applyTheme(to, true);
+            return;
+        }
         const box = event.currentTarget.getBoundingClientRect();
-        root.classList.add('theming');
-        applyTheme(next, true);
-        clearTimeout(fading.current);
-        fading.current = setTimeout(() => root.classList.remove('theming'), 500);
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const wave = document.createElement('span');
-        wave.className = 'theme-wave';
-        wave.style.left = box.left + box.width / 2 + 'px';
-        wave.style.top = box.top + box.height / 2 + 'px';
-        document.body.appendChild(wave);
-        wave.animate([{ transform: 'translate(-50%, -50%) scale(0)', opacity: 1 }, { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.3,.6,.3,1)' }).finished.finally(() => wave.remove());
+        root.style.setProperty('--vx', box.left + box.width / 2 + 'px');
+        root.style.setProperty('--vy', box.top + box.height / 2 + 'px');
+        root.dataset.vt = to;
+        let reversed = false;
+        let moving = [];
+        flip.current = () => {
+            reversed = !reversed;
+            moving.forEach(a => a.reverse());
+        };
+        const transition = document.startViewTransition(() => applyTheme(to, true));
+        transition.ready.then(() => {
+            moving = document.getAnimations().filter(a => String(a.effect && a.effect.pseudoElement).includes('view-transition'));
+            moving.forEach(a => {
+                a.effect.updateTiming({ fill: 'both' });
+                a.onfinish = () => applyTheme(reversed ? from : to, true);
+            });
+            if (reversed) moving.forEach(a => a.reverse());
+        }).catch(() => {});
+        transition.finished.finally(() => {
+            applyTheme(reversed ? from : to, true);
+            flip.current = null;
+            delete root.dataset.vt;
+        });
     }
 
     const tabs = [

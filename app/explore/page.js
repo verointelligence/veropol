@@ -172,7 +172,7 @@ export default async function ExplorePage({ searchParams }) {
                         {articles.length ? (
                             <section className="flex-grid news-grid" id="newsGrid">
                                 {articles.map((item, i) => (
-                                    <ReportCard key={item.url} item={item} overview={overviews.get(reportSlug(item.title, item.url))} eager={i < 3} linkable={linkable} />
+                                    <ReportCard key={item.url} item={item} overview={overviews.get(reportSlug(item.title, item.url))} eager={i < 3} linkable={linkable} hit={i < 3 && Boolean(state.q) && item.title.toLowerCase().includes(state.q.toLowerCase())} />
                                 ))}
                             </section>
                         ) : (

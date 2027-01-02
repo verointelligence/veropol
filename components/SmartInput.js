@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-const ICONS = { Country: 'ph-flag', Leader: 'ph-bank', Conflict: 'ph-warning', Organization: 'ph-buildings', Place: 'ph-map-pin', Person: 'ph-user', Topic: 'ph-newspaper' };
-
 export default function SmartInput({ defaultValue = '', onType }) {
     const [value, setValue] = useState(defaultValue);
     const [items, setItems] = useState([]);
@@ -51,8 +49,8 @@ export default function SmartInput({ defaultValue = '', onType }) {
                     {items.map((item, i) => (
                         <li key={item.title} role="option" aria-selected={i === on} className={'ac-item' + (i === on ? ' on' : '')} onMouseDown={e => { e.preventDefault(); pick(item); }}>
                             {item.image ? <img className={item.kind === 'Country' ? 'ac-flag' : 'ac-face'} src={item.image} alt="" referrerPolicy="no-referrer" /> : <span className="ac-face">{item.title.slice(0, 1)}</span>}
-                            <span className="ac-main"><b>{item.title}</b><em>{item.about}</em><em>{item.more}</em></span>
-                            <small><i className={'ph ' + ICONS[item.kind]} /> {item.kind}</small>
+                            <span className="ac-main"><b>{item.title}</b><em>{item.about}</em></span>
+                            <small>{item.kind}</small>
                         </li>
                     ))}
                 </ul>

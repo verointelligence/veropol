@@ -3,7 +3,7 @@ import CoverImage from '@/components/CoverImage';
 import { CATEGORIES, clip, formatDate, proxied, validCover } from '@/lib/format';
 import { reportSlug } from '@/lib/slug';
 
-export default function ReportCard({ item, overview, eager = false, linkable = true }) {
+export default function ReportCard({ item, overview, eager = false, linkable = true, hit = false }) {
     const cat = CATEGORIES[item.cat] || CATEGORIES.intel;
     const image = validCover(item.image) ? proxied(item.image, 640) : null;
     const stored = !item.web && linkable;
@@ -35,7 +35,7 @@ export default function ReportCard({ item, overview, eager = false, linkable = t
     );
 
     if (stored) {
-        return <Link href={'/report/' + reportSlug(item.title, item.url)} className="card" prefetch={false}>{body}</Link>;
+        return <Link href={'/report/' + reportSlug(item.title, item.url)} className={'card' + (hit ? ' hit' : '')} prefetch={false}>{body}</Link>;
     }
-    return <a href={item.url} className="card" target="_blank" rel="noopener noreferrer">{body}</a>;
+    return <a href={item.url} className={'card' + (hit ? ' hit' : '')} target="_blank" rel="noopener noreferrer">{body}</a>;
 }

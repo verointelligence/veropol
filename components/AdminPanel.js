@@ -45,6 +45,7 @@ export default function AdminPanel() {
     return (
         <main className="admin-page">
             <h1>Admin</h1>
+            <Link className="btn-mini" href="/identity">Visual Identity</Link>
             <div className="admin-bar">
                 {['users', 'articles'].map(name => (
                     <button key={name} type="button" className={'filter-btn' + (tab === name ? ' active' : '')} onClick={() => { setTab(name); setPage(1); }}>{name === 'users' ? 'Users' : 'Articles'}</button>
